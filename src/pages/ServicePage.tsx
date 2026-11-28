@@ -106,6 +106,23 @@ const ServicePage: React.FC<ServicePageProps> = ({ data, onOpenContact, onOpenCh
         </div>
       </section>
 
+      {/* Industry proof (optional) */}
+      {data.industryProof && (
+        <section className="py-16 bg-dark-bg border-b border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-4xl sm:text-5xl font-black text-white uppercase tracking-tighter mb-12">{data.industryProof.heading}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {data.industryProof.items.map((item) => (
+                <div key={item.title} className="glass-card p-8 border border-white/10">
+                  <h3 className="text-lg font-black text-white uppercase tracking-tight mb-3">{item.title}</h3>
+                  <p className="text-slate-400 text-sm font-medium leading-relaxed">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Process */}
       <section className="py-16 bg-dark-bg border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

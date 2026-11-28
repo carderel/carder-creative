@@ -152,7 +152,7 @@ The businesses that will do well in AI-powered discovery are, almost without exc
 
 GEO is not a new game. It is the same game on a new field. The rules reward credibility, clarity, and genuine expertise  -  the same things they have always rewarded. What has changed is that the score is now being kept differently, and many businesses have not yet updated their scorecards.
 
-The time to start is now, before your competitors establish the topical authority and citation presence that will be difficult to displace later.
+Knowing what GEO means is step one. Applying it to your own site is a separate project. To see what that looks like in practice, our [GEO methodology](/ai-visibility-services/#methodology-section) shows how we approach it for Columbus-area businesses.
 
 ---
 

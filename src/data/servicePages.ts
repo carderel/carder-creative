@@ -64,6 +64,11 @@ export interface ServicePageData {
     diagnosticLede?: string;
     options: EngagementOption[];
   };
+  /** Optional industry proof cards shown after "What's included". */
+  industryProof?: {
+    heading: string;
+    items: { title: string; body: string }[];
+  };
   /** Closing contact section copy. */
   ctaHeading: [string, string];
   ctaBody: string;
@@ -261,6 +266,14 @@ export const AI_VISIBILITY_SERVICE: ServicePageData = {
   heroPrimaryCta: { label: 'Discuss AI Visibility', need: 'ai-visibility' },
   heroSecondaryCta: { label: 'See Pricing', href: '#pricing-section' },
   formNeed: 'ai-visibility',
+  industryProof: {
+    heading: 'Built for how your clients search today',
+    items: [
+      { title: 'Insurance', body: "When someone in Columbus looks for a new agent or compares coverage, more of that research now starts with an AI assistant summarizing options before anyone clicks a website. If your agency doesn't show up clearly and accurately in those AI answers, and not only in Google's blue links, you're invisible at the moment a prospect decides who to call. AI visibility work makes your coverage areas, specialties, and local presence easy to find and correctly represented wherever people ask." },
+      { title: 'Healthcare', body: 'More patients now ask AI tools questions like "who treats migraines near me" before they open a search engine or a directory. For healthcare providers, your credentials, locations, and services need to be clear to AI systems as well as to traditional SEO crawlers. Get this right in Central Ohio and you show up as a credible, accurate option when a patient decides where to go.' },
+      { title: 'Professional Services', body: "Firms that have always grown through referrals now have a new front door: someone asks an AI assistant to recommend a local accountant, attorney, or consultant, and the assistant answers from whatever it can find and trust online. If AI systems can't read your expertise and service areas, you miss a conversation that is already happening. AI visibility work closes that gap for professional services firms in the Columbus market." },
+    ],
+  },
   ctaHeading: ['BOOK A FREE', 'INTRO CALL'],
   ctaBody: 'A free 30-minute call. We surface visible issues and frame the opportunity, with no obligation.',
 };
