@@ -119,6 +119,11 @@ const ServicePage: React.FC<ServicePageProps> = ({ data, onOpenContact, onOpenCh
                 </div>
               ))}
             </div>
+            {data.industryProof.footnote && (
+              <p className="mt-8 text-slate-300 text-base font-medium leading-relaxed">
+                {renderInline(data.industryProof.footnote, `industry-proof-${data.slug}`)}
+              </p>
+            )}
           </div>
         </section>
       )}

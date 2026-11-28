@@ -68,6 +68,8 @@ export interface ServicePageData {
   industryProof?: {
     heading: string;
     items: { title: string; body: string }[];
+    /** Optional one-line link under the cards; supports [text](url) markdown links. */
+    footnote?: string;
   };
   /** Closing contact section copy. */
   ctaHeading: [string, string];
@@ -273,6 +275,7 @@ export const AI_VISIBILITY_SERVICE: ServicePageData = {
       { title: 'Healthcare', body: 'More patients now ask AI tools questions like "who treats migraines near me" before they open a search engine or a directory. For healthcare providers, your credentials, locations, and services need to be clear to AI systems as well as to traditional SEO crawlers. Get this right in Central Ohio and you show up as a credible, accurate option when a patient decides where to go.' },
       { title: 'Professional Services', body: "Firms that have always grown through referrals now have a new front door: someone asks an AI assistant to recommend a local accountant, attorney, or consultant, and the assistant answers from whatever it can find and trust online. If AI systems can't read your expertise and service areas, you miss a conversation that is already happening. AI visibility work closes that gap for professional services firms in the Columbus market." },
     ],
+    footnote: 'See it in practice: [how a new domain won Google and AI visibility with zero ad spend](/case-studies/steel-box-direct/).',
   },
   ctaHeading: ['BOOK A FREE', 'INTRO CALL'],
   ctaBody: 'A free 30-minute call. We surface visible issues and frame the opportunity, with no obligation.',

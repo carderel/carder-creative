@@ -15,6 +15,8 @@ import BlogIndex from './pages/BlogIndex';
 import BlogPost from './pages/BlogPost';
 import Contact from './pages/Contact';
 import AiInfo from './pages/AiInfo';
+import CaseStudiesIndex from './pages/CaseStudiesIndex';
+import CaseStudy from './pages/CaseStudy';
 import NotFound from './pages/NotFound';
 import { SEO_SERVICE, PPC_SERVICE } from './data/servicePages';
 import { useDocumentMeta } from './seo/useDocumentMeta';
@@ -69,6 +71,8 @@ function AppRoutes() {
           <Route path="/legal" element={<Legal />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/ai-info" element={<AiInfo />} />
+          <Route path="/case-studies" element={<CaseStudiesIndex />} />
+          <Route path="/case-studies/:slug" element={<CaseStudy onOpenDiagnostic={openDiagnostic} />} />
           <Route path="/seo-services" element={<ServicePage data={SEO_SERVICE} onOpenContact={openContact} />} />
           <Route path="/ppc-services" element={<ServicePage data={PPC_SERVICE} onOpenContact={openContact} />} />
           <Route path="/ai-visibility-services" element={<AiVisibilityServices onOpenContact={openContact} onOpenChecklist={openChecklist} />} />

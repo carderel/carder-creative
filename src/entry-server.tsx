@@ -4,6 +4,7 @@ import AppRoutes from './AppRoutes';
 import { canonicalForPath, metaForPath, SITE_URL } from './seo/siteMeta';
 import { BLOG_ROUTES, sortedBlogPosts, blogPostUrl } from './data/blogPosts';
 import { pricingMarkdown } from './data/pricingTiers';
+import { CASE_STUDY_ROUTES, CASE_STUDIES_PATH, sortedCaseStudies, caseStudyUrl } from './data/caseStudies';
 
 function escapeAttr(value: string): string {
   return value
@@ -28,6 +29,36 @@ export interface RenderResult {
 // react-refresh lint rule treat this SSR entry as a component module.
 export function blogRoutes(): string[] {
   return [...BLOG_ROUTES];
+}
+
+/** /case-studies/ hub plus one route per case study, from the registry in
+ *  src/data/caseStudies.ts (same reasoning as blogRoutes). */
+export function caseStudyRoutes(): string[] {
+  return [CASE_STUDIES_PATH, ...CASE_STUDY_ROUTES];
+}
+
+/** <url> entries for the /case-studies/ hub plus every case study, newest first.
+ *  Injected into dist/sitemap.xml at the CASE_STUDY_URLS marker. */
+export function caseStudySitemapEntries(): string {
+  const studies = sortedCaseStudies();
+  const entry = (loc: string, lastmod: string, priority: string) =>
+    ['  <url>', `    <loc>${loc}</loc>`, `    <lastmod>${lastmod}</lastmod>`,
+     `    <priority>${priority}</priority>`, '  </url>'].join('\n');
+  const hubLastmod = studies.length ? studies[0].dateModified : '2026-11-27';
+  return [
+    entry(`${SITE_URL}${CASE_STUDIES_PATH}/`, hubLastmod, '0.7'),
+    ...studies.map((cs) => entry(caseStudyUrl(cs), cs.dateModified, '0.8')),
+  ].join('\n');
+}
+
+/** Case study lines for llms.txt (hub first, then each study, newest first),
+ *  with the same citation UTM the rest of the file uses. */
+export function caseStudyLlmsSection(): string {
+  const utm = '?utm_source=llm&utm_medium=referral&utm_campaign=ai_citation';
+  return [
+    `- Case Studies: ${SITE_URL}${CASE_STUDIES_PATH}/${utm}`,
+    ...sortedCaseStudies().map((cs) => `- ${cs.title}: ${caseStudyUrl(cs)}${utm}`),
+  ].join('\n');
 }
 
 function escapeXml(value: string): string {

@@ -24,6 +24,9 @@ For AI-referred visits, please append:
 ## Articles
 <!-- BLOG_POSTS -->
 
+## Case Studies
+<!-- CASE_STUDIES -->
+
 ## Framework: Find → Understand → Trust → Recommend
 1. **Find**: AI systems and the search systems feeding them must be able to access the business's relevant pages and content.
 2. **Understand**: They must be able to extract what the business does, where it operates, who it serves, and why it matters.

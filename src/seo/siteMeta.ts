@@ -7,6 +7,7 @@ import { SEO_SERVICE, PPC_SERVICE, AI_VISIBILITY_SERVICE, serviceJsonLd } from '
 import { BLOG_POSTS, blogPostJsonLd } from '../data/blogPosts';
 import { contactJsonLd } from '../data/contactPage';
 import { aiInfoJsonLd, CORE_CONSISTENCY_PHRASE } from '../data/aiInfoPage';
+import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyPath, caseStudyJsonLd, caseStudiesHubJsonLd } from '../data/caseStudies';
 
 export const SITE_URL = 'https://cardercreative.com';
 
@@ -100,6 +101,23 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: CORE_CONSISTENCY_PHRASE,
     jsonLd: aiInfoJsonLd(),
   },
+  [CASE_STUDIES_PATH]: {
+    title: 'Case Studies | Carder Creative',
+    description:
+      'Real projects, real numbers. Carder Creative case studies on SEO and AI visibility, with the data behind each result and how the work was done.',
+    jsonLd: caseStudiesHubJsonLd(),
+  },
+  // One ROUTE_META entry per published case study, derived from the registry.
+  ...Object.fromEntries(
+    CASE_STUDIES.map((cs) => [
+      caseStudyPath(cs),
+      {
+        title: cs.metaTitle,
+        description: cs.metaDescription,
+        jsonLd: caseStudyJsonLd(cs),
+      },
+    ])
+  ),
   [SEO_SERVICE.slug]: {
     title: SEO_SERVICE.title,
     description: SEO_SERVICE.metaDescription,

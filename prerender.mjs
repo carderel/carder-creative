@@ -18,13 +18,15 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = resolve(__dirname, 'dist');
 const SSR_ENTRY = resolve(__dirname, 'dist-ssr/entry-server.js');
 
-// Keep in sync with the <Route> paths in src/AppRoutes.tsx. Blog post routes are
-// NOT listed here: they come from the post registry (src/data/blogPosts.ts) via
+// Keep in sync with the <Route> paths in src/AppRoutes.tsx. Blog post and case
+// study routes are NOT listed here: they come from the post registry (src/data/blogPosts.ts) via
 // the SSR bundle, so publishing a post cannot leave an unprerendered route behind.
 const STATIC_ROUTES = ['/', '/blog', '/site-guide', '/legal', '/contact', '/ai-info', '/seo-services', '/ppc-services', '/ai-visibility-services'];
 
-const { render, blogRoutes, blogSitemapEntries, blogFeedXml, blogLlmsSection, pricingFile } =
-  await import(pathToFileURL(SSR_ENTRY).href);
+const {
+  render, blogRoutes, blogSitemapEntries, blogFeedXml, blogLlmsSection, pricingFile,
+  caseStudyRoutes, caseStudySitemapEntries, caseStudyLlmsSection,
+} = await import(pathToFileURL(SSR_ENTRY).href);
 
 const blogPostRoutes = blogRoutes();
 if (!Array.isArray(blogPostRoutes) || blogPostRoutes.length === 0) {
@@ -37,7 +39,10 @@ if (!Array.isArray(blogPostRoutes) || blogPostRoutes.length === 0) {
 // unknown URL; the client then hydrates it under the catch-all <Route path="*">.
 const NOT_FOUND_ROUTE = '/404';
 
-const ROUTES = [...STATIC_ROUTES, ...blogPostRoutes, NOT_FOUND_ROUTE];
+// /case-studies/ and each case study come from src/data/caseStudies.ts the same way.
+const caseStudyPageRoutes = caseStudyRoutes();
+
+const ROUTES = [...STATIC_ROUTES, ...blogPostRoutes, ...caseStudyPageRoutes, NOT_FOUND_ROUTE];
 const template = readFileSync(resolve(DIST, 'index.html'), 'utf-8');
 
 if (!template.includes('<div id="root"></div>')) {
@@ -103,11 +108,16 @@ console.log(`prerender: ${ROUTES.length} routes written.`);
 // generated from the post registry. The static pages stay hand-maintained (their
 // lastmod is a human judgement); only the blog section is derived.
 const SITEMAP_MARKER = '<!-- BLOG_URLS -->';
+const CASE_STUDY_SITEMAP_MARKER = '<!-- CASE_STUDY_URLS -->';
 const sitemapTemplate = readFileSync(resolve(__dirname, 'public/sitemap.xml'), 'utf-8');
-if (!sitemapTemplate.includes(SITEMAP_MARKER)) {
-  throw new Error(`prerender: public/sitemap.xml is missing the ${SITEMAP_MARKER} marker`);
+for (const marker of [SITEMAP_MARKER, CASE_STUDY_SITEMAP_MARKER]) {
+  if (!sitemapTemplate.includes(marker)) {
+    throw new Error(`prerender: public/sitemap.xml is missing the ${marker} marker`);
+  }
 }
-const sitemap = sitemapTemplate.replace(SITEMAP_MARKER, blogSitemapEntries());
+const sitemap = sitemapTemplate
+  .replace(SITEMAP_MARKER, () => blogSitemapEntries())
+  .replace(CASE_STUDY_SITEMAP_MARKER, () => caseStudySitemapEntries());
 writeFileSync(resolve(DIST, 'sitemap.xml'), sitemap, 'utf-8');
 const sitemapUrlCount = (sitemap.match(/<loc>/g) ?? []).length;
 console.log(`prerender: dist/sitemap.xml written (${sitemapUrlCount} URLs)`);
@@ -127,10 +137,15 @@ console.log(`prerender: dist/pricing.md written (${pricing.split('\n## ').length
 // llms.txt: expand the BLOG_POSTS marker so the file AI assistants are pointed at
 // always lists every published article.
 const LLMS_MARKER = '<!-- BLOG_POSTS -->';
+const LLMS_CASE_STUDY_MARKER = '<!-- CASE_STUDIES -->';
 const llmsTemplate = readFileSync(resolve(__dirname, 'public/llms.txt'), 'utf-8');
-if (!llmsTemplate.includes(LLMS_MARKER)) {
-  throw new Error(`prerender: public/llms.txt is missing the ${LLMS_MARKER} marker`);
+for (const marker of [LLMS_MARKER, LLMS_CASE_STUDY_MARKER]) {
+  if (!llmsTemplate.includes(marker)) {
+    throw new Error(`prerender: public/llms.txt is missing the ${marker} marker`);
+  }
 }
-const llms = llmsTemplate.replace(LLMS_MARKER, blogLlmsSection());
+const llms = llmsTemplate
+  .replace(LLMS_MARKER, () => blogLlmsSection())
+  .replace(LLMS_CASE_STUDY_MARKER, () => caseStudyLlmsSection());
 writeFileSync(resolve(DIST, 'llms.txt'), llms, 'utf-8');
-console.log('prerender: dist/llms.txt written (article list expanded)');
+console.log('prerender: dist/llms.txt written (article and case study lists expanded)');
