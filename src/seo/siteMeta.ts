@@ -22,16 +22,16 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
-    title: 'Carder Creative | AI Visibility, SEO & PPC in Columbus, Ohio',
+    title: 'Marketing Help in Columbus, Ohio | Carder Creative',
     description:
-      'Independent SEO, Google Ads, and AI visibility expertise in Columbus, Ohio. One-time troubleshooting or ongoing search management for businesses and agencies.',
+      'Marketing help for Columbus small businesses. Get found on Google, Maps and ChatGPT. One-time fixes or monthly help.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
       '@id': 'https://cardercreative.com/#webpage',
       url: 'https://cardercreative.com/',
-      name: 'Carder Creative | AI Visibility, SEO & PPC in Columbus, Ohio',
-      description: 'Independent Columbus, Ohio practice for AI visibility, SEO, and PPC.',
+      name: 'Marketing Help in Columbus, Ohio | Carder Creative',
+      description: 'Marketing help for Columbus small businesses. Get found on Google, Maps and ChatGPT. One-time fixes or monthly help.',
       isPartOf: { '@id': 'https://cardercreative.com/#website' },
       about: { '@id': 'https://cardercreative.com/#business' },
     },

@@ -116,11 +116,11 @@ export function serviceJsonLd(data: ServicePageData): object[] {
 
 export const SEO_SERVICE: ServicePageData = {
   slug: '/seo-services',
-  title: 'SEO Services in Columbus, Ohio | Carder Creative',
+  title: 'SEO Company in Columbus, Ohio: Get Found on Google | Carder Creative',
   metaDescription:
-    'Technical, local, and content SEO for Columbus and Central Ohio businesses - the foundation that supports both traditional search and AI-powered discovery.',
+    'Not showing up on Google or Google Maps? We find the cause and fix it. One-time audits or monthly help.',
   eyebrow: '// SEO SERVICES',
-  h1: 'SEO Services for Columbus & Central Ohio Businesses',
+  h1: 'Get Your Columbus Business Found on Google',
   heroLede:
     'Strengthen the organic search foundation that supports both traditional search and AI-powered discovery. We make your business easier for search engines - and the AI systems built on top of them - to find, understand, and trust.',
   serviceType: 'Search Engine Optimization',
@@ -182,11 +182,11 @@ export const SEO_SERVICE: ServicePageData = {
 
 export const PPC_SERVICE: ServicePageData = {
   slug: '/ppc-services',
-  title: 'PPC & Google Ads Management in Columbus, Ohio | Carder Creative',
+  title: 'Google Ads Help & Management in Columbus, Ohio | Carder Creative',
   metaDescription:
-    'Google Ads strategy, management, and conversion tracking for Columbus businesses - capture high-intent demand while organic search and AI visibility mature.',
+    'Paying for Google Ads but not getting calls? We find the wasted spend and fix your campaigns.',
   eyebrow: '// PPC SERVICES',
-  h1: 'PPC & Google Ads Management for Columbus Businesses',
+  h1: 'Google Ads Help for Columbus Businesses',
   heroLede:
     'Carder Creative is an independent PPC agency in Columbus, Ohio. Capture high-intent demand right now while your organic search and AI visibility mature. We build, manage, and measure Google Ads campaigns that turn searches into customers - and feed what we learn back into your SEO.',
   serviceType: 'Pay-per-click advertising management',
@@ -234,11 +234,11 @@ export const PPC_SERVICE: ServicePageData = {
 
 export const AI_VISIBILITY_SERVICE: ServicePageData = {
   slug: '/ai-visibility-services',
-  title: 'AI Visibility & GEO Services in Columbus, Ohio | Carder Creative',
+  title: 'AI SEO in Columbus, Ohio: Show Up in ChatGPT | Carder Creative',
   metaDescription:
-    'AI search optimization for Columbus businesses - make it easy for ChatGPT, Gemini, and Claude to find, understand, verify, and recommend you.',
+    'Want ChatGPT and Google AI to recommend your business? We make your business easy for AI tools to find and trust.',
   eyebrow: '// AI VISIBILITY SERVICES',
-  h1: 'AI Visibility Services for Columbus & Central Ohio Businesses',
+  h1: 'Get Your Business Recommended by ChatGPT, Gemini and Google AI',
   heroLede:
     'The shift from traditional search to AI search is here. We make your business easier for AI systems - ChatGPT, Gemini, Perplexity, Claude - to find, understand, verify, and recommend. It is not a replacement for SEO; it is strong SEO viewed through a new lens.',
   serviceType: 'AI Visibility / Generative Engine Optimization',

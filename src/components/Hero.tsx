@@ -21,7 +21,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenDiagnostic }) => {
           </p>
           <div className="border-l-2 border-neon-cyan pl-6 mb-8 max-w-2xl">
             <h1 className="text-lg text-slate-300 font-medium leading-relaxed mb-3">
-              Carder Creative provides independent SEO, Google Ads, and AI visibility expertise for businesses and agencies, based in Columbus, Ohio.
+              Carder Creative helps Columbus small businesses get found on Google, Google Maps and ChatGPT, and get more calls.
             </h1>
             <p className="text-base text-slate-400 font-medium leading-relaxed">
               From one-time troubleshooting to ongoing search strategy and management. Local to Central Ohio, with remote engagements available nationwide.
