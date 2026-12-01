@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { canonicalForPath, metaForPath } from './siteMeta';
+import { canonicalForPath, metaForPath, DEFAULT_OG_TYPE, DEFAULT_OG_IMAGE } from './siteMeta';
 
 // Keeps the document <head> in sync with the active route during client-side
 // navigation. Runs only in the browser (inside useEffect), so it is SSR-safe.
@@ -63,6 +63,24 @@ export function useDocumentMeta(pathname: string): void {
     setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
     setMeta('meta[property="twitter:title"]', 'property', 'twitter:title', meta.title);
     setMeta('meta[property="twitter:description"]', 'property', 'twitter:description', meta.description);
+
+    // og:type / og:image follow the route too, falling back to the index.html defaults.
+    const ogImage = meta.ogImage ?? DEFAULT_OG_IMAGE;
+    setMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType ?? DEFAULT_OG_TYPE);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage.url);
+    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(ogImage.width));
+    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(ogImage.height));
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', ogImage.alt);
+    setMeta('meta[property="twitter:image"]', 'property', 'twitter:image', ogImage.url);
+    setMeta('meta[property="twitter:image:alt"]', 'property', 'twitter:image:alt', ogImage.alt);
+    if (meta.article) {
+      setMeta('meta[property="article:published_time"]', 'property', 'article:published_time', meta.article.publishedTime);
+      setMeta('meta[property="article:modified_time"]', 'property', 'article:modified_time', meta.article.modifiedTime);
+    } else {
+      removeEl('meta[property="article:published_time"]');
+      removeEl('meta[property="article:modified_time"]');
+    }
+
     if (canonical === null) {
       removeEl('meta[property="og:url"]');
       removeEl('meta[property="twitter:url"]');

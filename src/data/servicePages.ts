@@ -71,6 +71,8 @@ export interface ServicePageData {
     /** Optional one-line link under the cards; supports [text](url) markdown links. */
     footnote?: string;
   };
+  /** Optional proof line under the AI-connection paragraph; supports [text](url) links. */
+  caseStudyLine?: string;
   /** Closing contact section copy. */
   ctaHeading: [string, string];
   ctaBody: string;
@@ -155,6 +157,8 @@ export const SEO_SERVICE: ServicePageData = {
   aiConnectionHeading: 'SEO IS THE FOUNDATION AI DISCOVERY IS BUILT ON',
   aiConnectionBody:
     'AI visibility is not a replacement for SEO. It is strong SEO viewed through a different lens. The same fundamentals - accessible pages, clear information, trusted sources, consistent business data, and structured content - are exactly what [help AI systems find, understand, verify, and recommend your business](/blog/how-ai-systems-decide-what-businesses-to-recommend/). Investing in SEO strengthens both channels at once.',
+  caseStudyLine:
+    'See the [Steel Box Direct case study](/case-studies/steel-box-direct/): a new site that reached 114 Google clicks in October 2026 with $0 on ads.',
   faq: [
     { q: 'What does an SEO engagement include?', a: 'A typical engagement starts with a technical and on-page audit, then moves through local SEO, metadata and schema, internal linking, and content structure improvements - prioritized by impact. We can work as a one-time audit or as ongoing monthly support.' },
     { q: 'How is SEO different from AI visibility?', a: 'SEO optimizes how search engines rank your pages. AI visibility is about how AI systems like ChatGPT, Gemini, and Claude find, understand, and recommend your business. They share the same foundations, which is why we treat AI visibility as strong SEO viewed through a different lens.' },

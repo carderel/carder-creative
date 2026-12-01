@@ -18,7 +18,17 @@ const SITE_URL = 'https://cardercreative.com'; // hardcoded to avoid a circular 
 
 export const CASE_STUDIES_PATH = '/case-studies';
 export const CASE_STUDIES_TITLE = 'Case Studies';
-export const CASE_STUDIES_LEAD = 'Real projects, real numbers.';
+
+/** Hub intro paragraphs. The first one doubles as the CollectionPage description. */
+export const CASE_STUDIES_INTRO: string[] = [
+  'Each case study shows a real project with real numbers. You see what the site looked like at the start, what we changed, and what happened in Google and in AI tools like ChatGPT and Gemini.',
+  'The numbers come from Google Search Console and Google Analytics. Every figure shows its date range, so you can see how long the results took.',
+  'If your business does not show up on Google, Google Maps or ChatGPT, these studies show the steps we would take for you. Start with Steel Box Direct: a new shipping container website that went from 4 to 19,353 Google impressions a month between May and October 2026, with $0 spent on ads.',
+];
+export const CASE_STUDIES_DISCLOSURE = 'Disclosure: Eli Carder, who runs Carder Creative, owns Steel Box Direct.';
+export const CASE_STUDIES_META_TITLE = 'SEO & AI Visibility Case Studies, Columbus OH | Carder Creative';
+export const CASE_STUDIES_META_DESCRIPTION =
+  'Real results from Carder Creative in Columbus, Ohio. See how a new website got found on Google and recommended by ChatGPT with $0 spent on ads.';
 
 export interface CaseStudyFigure {
   src: string; // site-relative path under public/
@@ -33,17 +43,21 @@ export interface CaseStudy {
   /** Short name shown on the hub card and as the last breadcrumb. */
   name: string;
   title: string; // display title (matches the markdown H1)
+  /** Hub card heading (sentence case, no "Case Study:" prefix). */
+  cardTitle: string;
   /** One-line summary on the hub card. */
   summary: string;
   /** 2 or 3 headline numbers on the hub card, taken from the copy. */
   stats: { value: string; label: string }[];
   metaTitle: string; // <title> tag (~60 chars max)
   metaDescription: string; // meta description (~155 chars max)
+  /** One-line summary for llms.txt. */
+  llmsSummary: string;
   datePublished: string; // ISO date
   dateModified: string; // ISO date
   author: string;
   byline: string;
-  /** Figure key used as the Article image (and og-style preview). */
+  /** Figure key used as the hub card image, the Article image and og:image. */
   leadFigure: string;
   figures: Record<string, CaseStudyFigure>;
   markdown: string;
@@ -56,21 +70,30 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'steel-box-direct',
     name: 'Steel Box Direct',
     title: 'Case Study: How a New Domain Won Google and AI Visibility With Zero Ad Spend',
+    cardTitle: 'A new website, 19,353 Google impressions a month, $0 on ads',
     summary: 'A shipping container site on a new domain went from 0 to 114 Google clicks a month in 5 months, with leads from ChatGPT and $0 on ads.',
     stats: [
-      { value: '14 to 91', label: 'Pages' },
-      { value: '21,292', label: 'Google impressions (Nov 1 to 25)' },
-      { value: '$0', label: 'Ad spend' },
+      { value: '114', label: 'Google clicks, Oct 2026' },
+      { value: '19,353', label: 'Google impressions, Oct 2026' },
+      { value: '$0', label: 'Spent on ads, May to Nov 2026' },
     ],
-    metaTitle: 'Case Study: Google & AI Visibility, $0 Ads | Carder Creative',
+    metaTitle: 'SEO Case Study: New Site to 21K Google Views, $0 Ads',
     metaDescription:
       'Steel Box Direct launched on a new domain with no ad budget. Six months later, Google shows it over 20,000 times a month and leads arrive from ChatGPT.',
+    llmsSummary: 'A new shipping container site went from 4 to 19,353 Google impressions a month (May to Oct 2026) with $0 on ads.',
     datePublished: '2026-11-27',
     dateModified: '2026-11-30',
     author: 'Eli Carder',
     byline: 'Published November 27, 2026 · Eli Carder',
-    leadFigure: 'homepage',
+    leadFigure: 'growth',
     figures: {
+      growth: {
+        src: `${SBD_IMG}/00-growth-card.webp`,
+        width: 1200,
+        height: 750,
+        alt: 'Line chart over the Steel Box Direct homepage: monthly Google impressions rise from 4 in May to 19,353 in October 2026.',
+        caption: 'Monthly Google impressions, May to October 2026',
+      },
       homepage: {
         src: `${SBD_IMG}/01-homepage-desktop.webp`,
         width: 1200,
@@ -115,6 +138,13 @@ export function caseStudyPath(cs: CaseStudy): string {
   return `${CASE_STUDIES_PATH}/${cs.slug}`;
 }
 
+/** Absolute URL of a case study's lead figure (hub card, Article image, og:image). */
+export function caseStudyLeadImage(cs: CaseStudy): CaseStudyFigure & { url: string } {
+  const fig = cs.figures[cs.leadFigure];
+  if (!fig) throw new Error(`case study ${cs.slug}: unknown leadFigure "${cs.leadFigure}"`);
+  return { ...fig, url: `${SITE_URL}${fig.src}` };
+}
+
 export function caseStudyUrl(cs: CaseStudy): string {
   return `${SITE_URL}${caseStudyPath(cs)}/`;
 }
@@ -146,7 +176,7 @@ function breadcrumb(id: string, items: { name: string; url: string }[]): object 
 // Organization node (@id) defined in index.html.
 export function caseStudyJsonLd(cs: CaseStudy): object[] {
   const url = caseStudyUrl(cs);
-  const lead = cs.figures[cs.leadFigure];
+  const lead = caseStudyLeadImage(cs);
   return [
     {
       '@context': 'https://schema.org',
@@ -155,10 +185,12 @@ export function caseStudyJsonLd(cs: CaseStudy): object[] {
       headline: cs.title,
       description: cs.metaDescription,
       url,
-      image: `${SITE_URL}${lead.src}`,
+      image: { '@type': 'ImageObject', url: lead.url, width: lead.width, height: lead.height },
       datePublished: cs.datePublished,
       dateModified: cs.dateModified,
-      author: { '@type': 'Person', name: cs.author },
+      // No Person node with an @id exists in the site graph yet; the url points at
+      // the homepage About section, which describes the author.
+      author: { '@type': 'Person', name: cs.author, url: `${SITE_URL}/#about-section` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -173,6 +205,7 @@ export function caseStudyJsonLd(cs: CaseStudy): object[] {
 
 // [CollectionPage, BreadcrumbList] for the /case-studies/ hub.
 export function caseStudiesHubJsonLd(): object[] {
+  const studies = sortedCaseStudies(); // same order as the hub cards
   return [
     {
       '@context': 'https://schema.org',
@@ -180,10 +213,20 @@ export function caseStudiesHubJsonLd(): object[] {
       '@id': `${HUB_URL}#page`,
       url: HUB_URL,
       name: CASE_STUDIES_TITLE,
-      description: CASE_STUDIES_LEAD,
+      description: CASE_STUDIES_INTRO[0],
       isPartOf: { '@id': `${SITE_URL}/#website` },
       publisher: { '@id': `${SITE_URL}/#organization` },
-      hasPart: sortedCaseStudies().map((cs) => ({ '@id': `${caseStudyUrl(cs)}#article` })),
+      hasPart: studies.map((cs) => ({ '@id': `${caseStudyUrl(cs)}#article` })),
+      mainEntity: {
+        '@type': 'ItemList',
+        '@id': `${HUB_URL}#list`,
+        itemListElement: studies.map((cs, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: caseStudyUrl(cs),
+          name: cs.cardTitle,
+        })),
+      },
     },
     breadcrumb(`${HUB_URL}#breadcrumb`, [
       { name: 'Home', url: `${SITE_URL}/` },

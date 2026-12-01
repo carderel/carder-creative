@@ -156,6 +156,11 @@ const ServicePage: React.FC<ServicePageProps> = ({ data, onOpenContact, onOpenCh
             <span className="text-transparent bg-clip-text vapor-gradient">{data.aiConnectionHeading}</span>
           </h2>
           <p className="text-slate-300 text-base font-medium leading-relaxed">{renderInline(data.aiConnectionBody, `ai-connection-${data.slug}`)}</p>
+          {data.caseStudyLine && (
+            <p className="mt-6 text-slate-300 text-base font-medium leading-relaxed">
+              {renderInline(data.caseStudyLine, `case-study-line-${data.slug}`)}
+            </p>
+          )}
         </div>
       </section>
 

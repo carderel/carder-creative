@@ -7,9 +7,35 @@ import { SEO_SERVICE, PPC_SERVICE, AI_VISIBILITY_SERVICE, serviceJsonLd } from '
 import { BLOG_POSTS, blogPostJsonLd } from '../data/blogPosts';
 import { contactJsonLd } from '../data/contactPage';
 import { aiInfoJsonLd, CORE_CONSISTENCY_PHRASE } from '../data/aiInfoPage';
-import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyPath, caseStudyJsonLd, caseStudiesHubJsonLd } from '../data/caseStudies';
+import {
+  CASE_STUDIES, CASE_STUDIES_PATH, CASE_STUDIES_META_TITLE, CASE_STUDIES_META_DESCRIPTION,
+  caseStudyPath, caseStudyJsonLd, caseStudiesHubJsonLd, caseStudyLeadImage, sortedCaseStudies,
+  type CaseStudy,
+} from '../data/caseStudies';
 
 export const SITE_URL = 'https://cardercreative.com';
+
+export interface OgImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** Site-wide Open Graph defaults. Mirrors the static tags in index.html <head>;
+ *  routes without overrides keep these. */
+export const DEFAULT_OG_TYPE = 'website';
+export const DEFAULT_OG_IMAGE: OgImage = {
+  url: 'https://cardercreative.com/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'Carder Creative - Write for humans. Structure for machines. AI Visibility Services, Columbus, Ohio.',
+};
+
+function leadOgImage(cs: CaseStudy): OgImage {
+  const lead = caseStudyLeadImage(cs);
+  return { url: lead.url, width: lead.width, height: lead.height, alt: lead.alt };
+}
 
 export interface RouteMeta {
   title: string;
@@ -18,6 +44,12 @@ export interface RouteMeta {
   jsonLd?: object | object[];
   /** Optional per-route robots directive, e.g. 'noindex, follow'. */
   robots?: string;
+  /** Optional og:type override (default DEFAULT_OG_TYPE). */
+  ogType?: 'website' | 'article';
+  /** Optional og:image / twitter:image override (default DEFAULT_OG_IMAGE). */
+  ogImage?: OgImage;
+  /** article:published_time / article:modified_time (ISO dates), for ogType 'article'. */
+  article?: { publishedTime: string; modifiedTime: string };
 }
 
 export const ROUTE_META: Record<string, RouteMeta> = {
@@ -102,10 +134,10 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     jsonLd: aiInfoJsonLd(),
   },
   [CASE_STUDIES_PATH]: {
-    title: 'Case Studies | Carder Creative',
-    description:
-      'Real projects, real numbers. Carder Creative case studies on SEO and AI visibility, with the data behind each result and how the work was done.',
+    title: CASE_STUDIES_META_TITLE,
+    description: CASE_STUDIES_META_DESCRIPTION,
     jsonLd: caseStudiesHubJsonLd(),
+    ...(sortedCaseStudies().length ? { ogImage: leadOgImage(sortedCaseStudies()[0]) } : {}),
   },
   // One ROUTE_META entry per published case study, derived from the registry.
   ...Object.fromEntries(
@@ -115,6 +147,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
         title: cs.metaTitle,
         description: cs.metaDescription,
         jsonLd: caseStudyJsonLd(cs),
+        ogType: 'article' as const,
+        ogImage: leadOgImage(cs),
+        article: { publishedTime: cs.datePublished, modifiedTime: cs.dateModified },
       },
     ])
   ),

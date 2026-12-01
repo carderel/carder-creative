@@ -110,9 +110,16 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ onOpenDiagnostic }) => {
             We audit how AI systems find, understand, and represent your business - and report what is confirmed vs. probable, honestly.
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+            <button
+              type="button"
+              onClick={onOpenDiagnostic}
+              className="inline-block px-8 py-4 bg-neon-cyan text-dark-bg font-black uppercase text-[10px] tracking-[0.3em] border border-neon-cyan hover:bg-white hover:border-white transition-all text-center"
+            >
+              Book a free intro call
+            </button>
             <a
               href="/ai-visibility-services/"
-              className="inline-block px-8 py-4 bg-neon-cyan text-dark-bg font-black uppercase text-[10px] tracking-[0.3em] border border-neon-cyan hover:bg-white hover:border-white transition-all text-center"
+              className="inline-block px-8 py-4 bg-transparent text-white font-black uppercase text-[10px] tracking-[0.3em] border border-white/20 hover:bg-white hover:text-dark-bg transition-all text-center"
             >
               Explore AI Visibility Services
             </a>

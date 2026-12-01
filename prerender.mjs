@@ -2,7 +2,7 @@
 // Runs after `vite build` (client) and `vite build --ssr` (server entry).
 // For each route it renders static HTML + per-route <head> and writes a
 // static index.html, so crawlers and AI bots get full markup without executing JS.
-// Pure Node + react-dom/server — no headless browser, safe on free CI (Cloudflare Pages).
+// Pure Node + react-dom/server, no headless browser, safe on free CI (Cloudflare Pages).
 //
 // No network fetches happen here: the build depends only on files in the repo.
 // /news (the Google Alerts feed page) is unpublished and redirected to /blog/ in
@@ -81,6 +81,33 @@ function mergeJsonLd(page, routeNodes) {
   return page.replace(LD_SCRIPT, () => `<script type="application/ld+json">${json}</script>`);
 }
 
+// Per-route Open Graph overrides (case studies). index.html carries the site-wide
+// og:type / og:image / twitter:image tags; a route with overrides gets those tag
+// values swapped in place, so the page never ships two og:image tags. Routes
+// without overrides (og === null) are left byte-for-byte as before.
+function escapeAttr(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function setMetaContent(page, property, value) {
+  const re = new RegExp(`(<meta property="${property.replace(/[.:]/g, '\\$&')}" content=")[^"]*(" />)`);
+  if (!re.test(page)) {
+    throw new Error(`prerender: dist/index.html has no <meta property="${property}"> tag to override`);
+  }
+  return page.replace(re, (_m, pre, post) => `${pre}${escapeAttr(value)}${post}`);
+}
+function applyOg(page, og) {
+  if (!og) return page;
+  let out = page;
+  out = setMetaContent(out, 'og:type', og.type);
+  out = setMetaContent(out, 'og:image', og.image.url);
+  out = setMetaContent(out, 'og:image:width', og.image.width);
+  out = setMetaContent(out, 'og:image:height', og.image.height);
+  out = setMetaContent(out, 'og:image:alt', og.image.alt);
+  out = setMetaContent(out, 'twitter:image', og.image.url);
+  out = setMetaContent(out, 'twitter:image:alt', og.image.alt);
+  return out;
+}
+
 function outputPathFor(route) {
   if (route === '/') return resolve(DIST, 'index.html');
   if (route === NOT_FOUND_ROUTE) return resolve(DIST, '404.html');
@@ -88,9 +115,9 @@ function outputPathFor(route) {
 }
 
 for (const route of ROUTES) {
-  const { html, head, jsonLd } = render(route);
+  const { html, head, jsonLd, og } = render(route);
 
-  let page = template
+  let page = applyOg(template, og)
     .replace('</head>', `    ${head}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 

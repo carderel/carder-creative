@@ -71,7 +71,7 @@ function AppRoutes() {
           <Route path="/legal" element={<Legal />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/ai-info" element={<AiInfo />} />
-          <Route path="/case-studies" element={<CaseStudiesIndex />} />
+          <Route path="/case-studies" element={<CaseStudiesIndex onOpenDiagnostic={openDiagnostic} />} />
           <Route path="/case-studies/:slug" element={<CaseStudy onOpenDiagnostic={openDiagnostic} />} />
           <Route path="/seo-services" element={<ServicePage data={SEO_SERVICE} onOpenContact={openContact} />} />
           <Route path="/ppc-services" element={<ServicePage data={PPC_SERVICE} onOpenContact={openContact} />} />

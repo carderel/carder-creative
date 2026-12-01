@@ -59,6 +59,13 @@ const Home: React.FC<HomeProps> = ({ onOpenDiagnostic, onOpenChecklist, onOpenCo
             <p className="mt-4 text-slate-400 text-sm font-medium leading-relaxed">
               The model behind our AI visibility work - the same fundamentals that strengthen traditional and paid search.
             </p>
+            <p className="mt-4 text-slate-300 text-base font-medium leading-relaxed">
+              Read the{' '}
+              <Link to="/case-studies/steel-box-direct/" className="text-neon-cyan underline decoration-neon-cyan/40 underline-offset-4 hover:text-white transition-colors">
+                Steel Box Direct case study
+              </Link>{' '}
+              to see the numbers from a real project.
+            </p>
           </div>
           <Link to="/ai-visibility-services/" className="shrink-0 inline-flex items-center px-8 py-4 border border-neon-cyan text-neon-cyan font-black uppercase text-[10px] tracking-[0.3em] hover:bg-neon-cyan hover:text-dark-bg transition-all">
             Explore AI Visibility

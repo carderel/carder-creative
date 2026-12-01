@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import AppRoutes from './AppRoutes';
-import { canonicalForPath, metaForPath, SITE_URL } from './seo/siteMeta';
+import { canonicalForPath, metaForPath, SITE_URL, DEFAULT_OG_TYPE, DEFAULT_OG_IMAGE, type OgImage } from './seo/siteMeta';
 import { BLOG_ROUTES, sortedBlogPosts, blogPostUrl } from './data/blogPosts';
 import { pricingMarkdown } from './data/pricingTiers';
 import { CASE_STUDY_ROUTES, CASE_STUDIES_PATH, sortedCaseStudies, caseStudyUrl } from './data/caseStudies';
@@ -21,6 +21,10 @@ export interface RenderResult {
    *  <script> in `head`) so prerender.mjs can merge them into the single global
    *  @graph in index.html, leaving one structured-data block per page. */
   jsonLd: object[];
+  /** Open Graph values that replace the site-wide defaults baked into index.html
+   *  (og:type, og:image + size/alt, twitter:image + alt). null = keep the defaults
+   *  untouched, which is the case for every route without an override. */
+  og: { type: string; image: OgImage } | null;
 }
 
 // Exposed for prerender.mjs so the build derives its blog route list from the post
@@ -52,12 +56,13 @@ export function caseStudySitemapEntries(): string {
 }
 
 /** Case study lines for llms.txt (hub first, then each study, newest first),
- *  with the same citation UTM the rest of the file uses. */
+ *  with the same citation UTM the rest of the file uses. Each study gets its
+ *  <title> and a one-line summary on an indented continuation line. */
 export function caseStudyLlmsSection(): string {
   const utm = '?utm_source=llm&utm_medium=referral&utm_campaign=ai_citation';
   return [
     `- Case Studies: ${SITE_URL}${CASE_STUDIES_PATH}/${utm}`,
-    ...sortedCaseStudies().map((cs) => `- ${cs.title}: ${caseStudyUrl(cs)}${utm}`),
+    ...sortedCaseStudies().map((cs) => `- ${cs.metaTitle}: ${caseStudyUrl(cs)}${utm}\n  ${cs.llmsSummary}`),
   ].join('\n');
 }
 
@@ -180,6 +185,13 @@ export function render(url: string): RenderResult {
     );
   }
 
+  if (meta.article) {
+    metaTags.push(
+      `<meta property="article:published_time" content="${escapeAttr(meta.article.publishedTime)}" />`,
+      `<meta property="article:modified_time" content="${escapeAttr(meta.article.modifiedTime)}" />`,
+    );
+  }
+
   if (meta.robots) {
     metaTags.push(`<meta name="robots" content="${escapeAttr(meta.robots)}" />`);
   }
@@ -196,5 +208,9 @@ export function render(url: string): RenderResult {
 
   const head = metaTags.join('\n    ');
 
-  return { html, head, jsonLd };
+  const og = meta.ogType || meta.ogImage
+    ? { type: meta.ogType ?? DEFAULT_OG_TYPE, image: meta.ogImage ?? DEFAULT_OG_IMAGE }
+    : null;
+
+  return { html, head, jsonLd, og };
 }
