@@ -66,7 +66,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription:
       'Steel Box Direct launched on a new domain with no ad budget. Six months later, Google shows it over 20,000 times a month and leads arrive from ChatGPT.',
     datePublished: '2026-11-27',
-    dateModified: '2026-11-27',
+    dateModified: '2026-11-30',
     author: 'Eli Carder',
     byline: 'Published November 27, 2026 · Eli Carder',
     leadFigure: 'homepage',

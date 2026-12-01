@@ -1,10 +1,10 @@
 # Case Study: How a New Domain Won Google and AI Visibility With Zero Ad Spend
 
-Steel Box Direct launched a shipping container website on a new domain with no history on 2026-05-19, with no ad budget. Six months later, Google shows it more than 20,000 times a month, the owner saw Gemini start to recommend it, and leads arrive from Google and ChatGPT without a single paid click.
+Steel Box Direct launched a shipping container website on 2026-05-19, on a young domain with no ad budget. Six months later, Google shows it more than 20,000 times a month, the owner saw Gemini start to recommend it, and leads arrive from Google and ChatGPT without a single paid click.
 
 ## Results at a glance
 
-| Measure | At launch (May 2026) | Today (Nov 2026) |
+| Measure | At launch (May 2026) | Latest (Oct to Nov 2026) |
 | --- | --- | --- |
 | Pages | 14 | 91 |
 | Google impressions a month | 4 | 21,292 (Nov 1 to 25) |
@@ -58,7 +58,7 @@ Google found the site in 6 days, but rankings took about a month to start. AI en
 
 ::chart milestones
 
-Each wave added one page type that answers a new set of buyer questions. Today the sitemap has 91 pages, including 16 city pages in 11 states, 17 blog posts and 13 permit pages.
+Each wave added one page type that answers a new set of buyer questions. Today the sitemap has 91 pages, including 16 city pages in 12 states, 16 blog posts and 13 permit pages.
 
 ::chart clicks
 
@@ -76,13 +76,13 @@ The clearest win came from AI answers. On day 44, Gemini answered "Cincinnati sh
 
 The site has never paid for a click. GA4 shows no paid traffic and no linked Google Ads account from May to November 2026, so every lead came from search, AI answers or direct visits.
 
-| Lead source (GA4, Oct 1 to Nov 26, 2026) | Form leads | Phone calls | Total |
-| --- | --- | --- | --- |
-| Google organic | 3 | 5 | 8 |
-| ChatGPT | 7 | 0 | 7 |
-| Direct | 3 | 1 | 4 |
-| Bing | 1 | 0 | 1 |
-| DuckDuckGo | 1 | 0 | 1 |
+| Lead source (GA4 key events, Oct 1 to Nov 26, 2026) | Events |
+| --- | --- |
+| Google organic | 8 |
+| ChatGPT | 7 |
+| Direct | 4 |
+| Bing | 1 |
+| DuckDuckGo | 1 |
 
 - **First lead:** 2026-08-17, day 90 (lead inbox).
 - **Largest inquiry:** on 2026-09-24, a buyer asked about 20 to 40 containers, an estimated $50,000 to $120,000 order. The partner dealer opened a formal quote request (lead inbox).
