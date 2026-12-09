@@ -52,7 +52,7 @@ export const CONTACT_FAQ: FaqItem[] = [
   },
   {
     q: 'Do you only work with businesses in Columbus?',
-    a: 'Columbus and Central Ohio are the focus, and local search is a core part of the practice. Carder Creative also works with national and global clients who want direct, expert-level execution.',
+    a: 'Columbus and Central Ohio come first, and local search is a core part of the practice. Carder Creative also takes clients anywhere in the United States who want direct, expert-level execution.',
   },
   {
     q: 'What happens on the first call?',

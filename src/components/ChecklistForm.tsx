@@ -12,9 +12,13 @@ const ChecklistForm = () => {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
 
   // The PDF is not a public file. Ask the Pages Function for a 24-hour token.
-  const fetchDownloadUrl = async (): Promise<string | null> => {
+  const fetchDownloadUrl = async (email: string, website: string): Promise<string | null> => {
     try {
-      const res = await fetch('/api/checklist', { method: 'POST', headers: { Accept: 'application/json' } });
+      const res = await fetch('/api/checklist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email, website }),
+      });
       if (!res.ok) return null;
       const { token } = (await res.json()) as { token?: unknown };
       return typeof token === 'string' && token ? `/api/checklist?token=${encodeURIComponent(token)}` : null;
@@ -29,7 +33,10 @@ const ChecklistForm = () => {
     setProgress(0);
 
     const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
+    const email = String(formData.get('email') ?? '');
+    const website = String(formData.get('website') ?? '');
+    // `website` is a honeypot; Formspree also drops submissions with `_gotcha` set.
+    const data = { email, _gotcha: website };
 
     // Start UI progress animation
     let currentProgress = 0;
@@ -56,7 +63,7 @@ const ChecklistForm = () => {
       if (response.ok) {
         setProgress(100);
         trackEvent('checklist_signup', { lead_type: 'checklist', page_path: window.location.pathname });
-        setDownloadUrl(await fetchDownloadUrl());
+        setDownloadUrl(await fetchDownloadUrl(email, website));
         setTimeout(() => setStatus('success'), 500);
       } else {
         setStatus('error');
@@ -144,6 +151,11 @@ const ChecklistForm = () => {
             className="w-full bg-transparent border-b border-white/20 py-4 text-white font-bold placeholder:text-white/10 focus:border-neon-cyan outline-none transition-all"
             placeholder="j.doe@network.com"
           />
+        </div>
+
+        {/* Honeypot: hidden from people and assistive tech; bots that fill it get no token. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
         </div>
 
         {status === 'error' && (

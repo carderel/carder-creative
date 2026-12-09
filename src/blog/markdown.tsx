@@ -197,6 +197,16 @@ export function parseArticle(raw: string): ParsedArticle {
       nodes.push(<hr key={`hr-${key++}`} className="border-white/10 my-12" />);
       continue;
     }
+    if (line.startsWith('#### ')) {
+      flushAll();
+      const k = `h4-${key++}`;
+      nodes.push(
+        <h4 key={k} className="text-lg font-black text-white uppercase tracking-tight mt-8 mb-3">
+          {renderInline(line.slice(5), k)}
+        </h4>
+      );
+      continue;
+    }
     if (line.startsWith('### ')) {
       flushAll();
       const k = `h3-${key++}`;

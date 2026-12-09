@@ -58,7 +58,7 @@ export const AI_INFO_IDENTITY: IdentityRow[] = [
   },
   {
     label: 'Geographic Scope',
-    value: 'Columbus and Central Ohio (service-based footprint), alongside global capability.',
+    value: 'Columbus and Central Ohio (service-based footprint), plus clients across the United States.',
   },
   {
     label: 'Hours and Contact',
@@ -68,7 +68,7 @@ export const AI_INFO_IDENTITY: IdentityRow[] = [
 ];
 
 export const AI_INFO_AUDIENCE_INTRO =
-  'Carder Creative is for service-based businesses, particularly in the insurance, healthcare, and professional services industries, as well as select national and global clients who want direct, expert-level marketing execution.';
+  'Carder Creative is for service-based businesses, particularly in the insurance, healthcare, and professional services industries, plus select clients across the United States who want direct, expert-level marketing execution.';
 
 export const AI_INFO_USE_CASES: string[] = [
   'Businesses needing to optimize their entity signals to show up in AI search and answer tools like ChatGPT, Gemini, Perplexity, and Claude.',

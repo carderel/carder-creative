@@ -1,6 +1,8 @@
 // Pages Function: /api/checklist
 //
-// POST -> { token }: a signed download token valid for 24 hours.
+// POST {email, website?} -> { token }: a signed download token valid for 24 hours.
+// The POST must carry a JSON body with a plausible email, an empty honeypot
+// (`website`), and an Origin (or Referer) on an allowed host; otherwise 400/403.
 // GET ?token=... -> the checklist PDF when the token is valid and unexpired, else 403.
 //
 // Token = base64url(expiry) + '.' + base64url(HMAC-SHA256(expiry)), where expiry is
@@ -73,6 +75,52 @@ async function isValidToken(secret: string, token: string | null): Promise<boole
   return Number(expiryStr) > Math.floor(Date.now() / 1000);
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+const PAGES_PREVIEW_RE = /^([a-z0-9-]+\.)?carder-creative\.pages\.dev$/;
+
+function isAllowedHost(host: string): boolean {
+  const h = host.toLowerCase();
+  return (
+    h === 'cardercreative.com' ||
+    h === 'www.cardercreative.com' ||
+    h === 'localhost' ||
+    h === '127.0.0.1' ||
+    PAGES_PREVIEW_RE.test(h)
+  );
+}
+
+function requestSourceHost(request: Request): string | null {
+  const src = request.headers.get('Origin') || request.headers.get('Referer');
+  if (!src || src === 'null') return null;
+  try {
+    return new URL(src).hostname;
+  } catch {
+    return null;
+  }
+}
+
+// Returns null when the POST may receive a token, else the rejection response.
+async function checkLeadRequest(request: Request): Promise<Response | null> {
+  const host = requestSourceHost(request);
+  if (!host || !isAllowedHost(host)) return text('Forbidden', 403);
+  if (!(request.headers.get('Content-Type') || '').toLowerCase().includes('application/json')) {
+    return text('Bad request', 400);
+  }
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return text('Bad request', 400);
+  }
+  if (!body || typeof body !== 'object') return text('Bad request', 400);
+  const { email, website } = body as { email?: unknown; website?: unknown };
+  if (typeof email !== 'string' || email.length > 254 || !EMAIL_RE.test(email.trim())) {
+    return text('Bad request', 400);
+  }
+  if (website !== undefined && website !== null && website !== '') return text('Bad request', 400);
+  return null;
+}
+
 let pdfBytes: Uint8Array | null = null;
 function getPdf(): Uint8Array {
   if (!pdfBytes) {
@@ -93,6 +141,8 @@ export async function onRequest({ request, env }: Context): Promise<Response> {
   if (!secret) return text('Checklist download is temporarily unavailable.', 503);
 
   if (method === 'POST') {
+    const rejected = await checkLeadRequest(request);
+    if (rejected) return rejected;
     const token = await issueToken(secret);
     return new Response(JSON.stringify({ token }), {
       status: 200,

@@ -79,7 +79,7 @@ const Contact = () => {
               <div>
                 <dt className="text-neon-cyan font-black tracking-[0.3em] mb-3">Service Area</dt>
                 <dd className="text-slate-400 font-bold leading-loose">
-                  {CONTACT_CHANNELS.serviceArea}. National and global clients welcome. Consultations by
+                  {CONTACT_CHANNELS.serviceArea}. Clients across the US welcome. Consultations by
                   appointment.
                 </dd>
               </div>
