@@ -2,6 +2,8 @@
 
 Steel Box Direct launched a shipping container website on 2026-05-19, on a young domain with no ad budget. Six months later, Google shows it more than 20,000 times a month, the owner saw Gemini start to recommend it, and leads arrive from Google and ChatGPT without a single paid click.
 
+**Disclosure:** Eli Carder, who runs Carder Creative, owns Steel Box Direct.
+
 ## Results at a glance
 
 | Measure | At launch (May 2026) | Latest (Oct to Nov 2026) |
@@ -69,20 +71,20 @@ Impressions grew about 6 times from July (3,412) to November (21,292 in 25 days)
 The clearest win came from AI answers. On day 44, Gemini answered "Cincinnati shipping containers" with 3 established competitors and did not mention the site. About 4 days later, after the site added plain-language answers, structured data and Google reviews, the owner ran the same question again and Gemini recommended the site. That second answer was not saved.
 
 - **Gemini:** from left out (day 44) to recommended in the owner's own test (about day 48).
-- **ChatGPT:** sent its first visitor on 2026-07-25 and its first form lead on 2026-10-26. From Oct 1 to Nov 26 it sent 7 form leads, more than Google's 3.
+- **ChatGPT:** sent its first visitor on 2026-07-25 and its first form lead on 2026-10-26. From Oct 1 to Nov 26 it sent 7 form leads. Google organic sent 3 form leads and 5 phone clicks.
 - **Why it worked:** AI engines quote pages that answer the question directly and that other sources trust. Plain answers, structured data and real reviews gave them both.
 
 ## Leads with zero ad spend
 
 The site has never paid for a click. GA4 shows no paid traffic and no linked Google Ads account from May to November 2026, so every lead came from search, AI answers or direct visits.
 
-| Lead source (GA4 key events, Oct 1 to Nov 26, 2026) | Events |
-| --- | --- |
-| Google organic | 8 |
-| ChatGPT | 7 |
-| Direct | 4 |
-| Bing | 1 |
-| DuckDuckGo | 1 |
+| Lead source (GA4, Oct 1 to Nov 26, 2026) | Form leads | Phone clicks |
+| --- | --- | --- |
+| Google organic | 3 | 5 |
+| ChatGPT | 7 | 0 |
+| Direct | 3 | 1 |
+| Bing | 1 | 0 |
+| DuckDuckGo | 1 | 0 |
 
 - **First lead:** 2026-08-17, day 90 (lead inbox).
 - **Largest inquiry:** on 2026-09-24, a buyer asked about 20 to 40 containers, an estimated $50,000 to $120,000 order. The partner dealer opened a formal quote request (lead inbox).
@@ -102,7 +104,7 @@ The data also limited the work. Separate 40ft pages were not built, because Sear
 
 1. **Aim at AI answers early.** Google took 36 days to send a first click. In the owner's own test, Gemini changed its answer about 4 days after the work aimed at it.
 2. **Reviews count for AI too.** Outside trust signals, like Google reviews, help AI engines decide whom to recommend.
-3. **Track ChatGPT as a lead channel.** From Oct 1 to Nov 26 it sent 7 form leads, more than Google organic's 3.
+3. **Track ChatGPT as a lead channel.** From Oct 1 to Nov 26 it sent 7 form leads. Google organic sent 3 form leads and 5 phone clicks.
 4. **Expand by page type, not by page count.** Each new type of page opened a new set of questions to rank for.
 5. **Let the data say no.** Pages without search demand were not built, which kept the effort on pages that bring buyers.
 6. **Make accuracy a system.** An independent fact check before every publish protects trust with buyers and with AI engines.
@@ -110,7 +112,6 @@ The data also limited the work. Separate 40ft pages were not built, because Sear
 ## About the data
 
 - **Google figures** come from Google Search Console for steelboxdirect.com, May 1 to November 25, 2026. November is a partial month.
-- **Lead figures** come from GA4, which began counting lead events on 2026-10-01. Counts before 2026-10-19 include some test submissions. The first lead date and the largest inquiry come from the lead inbox.
+- **Lead figures** come from GA4, which began counting form leads on 2026-10-01 and phone clicks on 2026-10-20. Form counts before 2026-10-19 include some test submissions; all 7 ChatGPT form leads came after that date. The first lead date and the largest inquiry come from the lead inbox.
 - **The day-44 Gemini answer** is saved in the project's research files. The day-48 recommendation is the owner's own observation; no copy was saved.
 - **Ad spend** is confirmed as zero by GA4 traffic sources and the absence of a linked Google Ads account.
-- **Disclosure:** Eli Carder, who runs Carder Creative, owns Steel Box Direct.

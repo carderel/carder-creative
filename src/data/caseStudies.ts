@@ -82,7 +82,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Steel Box Direct launched on a new domain with no ad budget. Six months later, Google shows it over 20,000 times a month and leads arrive from ChatGPT.',
     llmsSummary: 'A new shipping container site went from 4 to 19,353 Google impressions a month (May to Oct 2026) with $0 on ads.',
     datePublished: '2026-11-27',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-09',
     author: 'Eli Carder',
     byline: 'Published November 27, 2026 · Eli Carder',
     leadFigure: 'growth',

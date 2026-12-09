@@ -78,7 +78,7 @@ const ChecklistForm = () => {
   if (status === 'fetching') {
     return (
       <div className="p-6 sm:p-10 font-mono text-left">
-        <div className="text-neon-cyan text-xs mb-4 uppercase tracking-[0.2em]">_Initializing_Secure_Fetch</div>
+        <div className="text-neon-cyan text-xs mb-4 uppercase tracking-[0.2em]">Getting your checklist ready</div>
         <div className="w-full bg-white/5 h-2 mb-6 overflow-hidden">
           <div 
             className="bg-neon-cyan h-full transition-all duration-300 shadow-[0_0_10px_#00f2ff]" 
@@ -86,11 +86,8 @@ const ChecklistForm = () => {
           ></div>
         </div>
         <div className="text-slate-500 text-[10px] space-y-1 uppercase tracking-widest text-left">
-          <div>{">"} Connecting to node_columbus_614...</div>
-          <div>{">"} Requesting asset: visibility_checklist.pkg</div>
-          <div>{">"} Verifying credentials...</div>
-          {progress > 40 && <div>{">"} Decrypting payload...</div>}
-          {progress > 70 && <div>{">"} Bypassing crawler blocks...</div>}
+          <div>Saving your email...</div>
+          {progress > 40 && <div>Preparing your download...</div>}
         </div>
       </div>
     );
@@ -104,9 +101,9 @@ const ChecklistForm = () => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
         </div>
-        <h3 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">Payload_Ready</h3>
+        <h3 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">Your checklist is ready</h3>
         <p className="text-slate-400 font-medium uppercase text-[10px] tracking-widest leading-loose mb-10">
-          The AI Visibility Checklist has been <br /> synchronized with your device.
+          Your AI Visibility Checklist is ready to download.
         </p>
         {downloadUrl ? (
           <a
@@ -115,7 +112,7 @@ const ChecklistForm = () => {
             onClick={() => trackEvent('file_download', { file_name: 'visibility_checklist.pdf', lead_type: 'checklist', link_location: 'checklist_modal' })}
             className="inline-block bg-neon-purple text-white px-10 py-5 font-black uppercase text-xs tracking-[0.4em] shadow-[0_0_20px_rgba(255,0,229,0.3)] hover:bg-white hover:text-dark-bg transition-all active:scale-95"
           >
-            Execute_Download
+            Download the checklist
           </a>
         ) : (
           <p className="text-slate-300 text-sm font-medium leading-relaxed">
@@ -123,7 +120,7 @@ const ChecklistForm = () => {
             <a href={`mailto:${CONTACT_CHANNELS.email}`} className="text-neon-cyan font-bold underline underline-offset-4 hover:text-white transition-colors">
               {CONTACT_CHANNELS.email}
             </a>{' '}
-            and we will send the checklist.
+            and we will send you the checklist.
           </p>
         )}
       </div>
@@ -133,23 +130,23 @@ const ChecklistForm = () => {
   return (
     <div className="p-6 sm:p-10 text-left">
       <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">
-        ACCESS <br />
-        <span className="text-transparent bg-clip-text vapor-gradient">INTEL</span>
+        Get the free <br />
+        <span className="text-transparent bg-clip-text vapor-gradient">checklist</span>
       </h2>
       <p className="text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-10 leading-loose">
-        Enter your terminal address to unlock the <br /> AI Visibility Self-Assessment Checklist.
+        Enter your email to get our free AI Visibility Self-Assessment Checklist.
       </p>
       
       <form onSubmit={handleSubmit} className="space-y-8">
         <div>
-          <label htmlFor="check-email" className="block text-[10px] font-black text-neon-cyan uppercase tracking-[0.3em] mb-4">Work Email</label>
+          <label htmlFor="check-email" className="block text-[10px] font-black text-neon-cyan uppercase tracking-[0.3em] mb-4">Email address</label>
           <input
             type="email"
             id="check-email"
             name="email"
             required
             className="w-full bg-transparent border-b border-white/20 py-4 text-white font-bold placeholder:text-white/10 focus:border-neon-cyan outline-none transition-all"
-            placeholder="j.doe@network.com"
+            placeholder="you@yourbusiness.com"
           />
         </div>
 
@@ -160,10 +157,10 @@ const ChecklistForm = () => {
 
         {status === 'error' && (
           <p role="alert" className="text-red-400 text-xs font-bold leading-relaxed">
-            We may not have received your request. Email{' '}
+            Your request may not have gone through. Email{' '}
             <a href={`mailto:${CONTACT_CHANNELS.email}`} className="underline hover:text-white">{CONTACT_CHANNELS.email}</a>{' '}
             or call <a href={CONTACT_CHANNELS.phoneHref} className="underline hover:text-white">{CONTACT_CHANNELS.phone}</a>{' '}
-            and we will send the checklist.
+            and we will send you the checklist.
           </p>
         )}
 
@@ -171,7 +168,7 @@ const ChecklistForm = () => {
           type="submit"
           className="w-full bg-white text-dark-bg py-6 font-black uppercase text-sm tracking-[0.3em] hover:bg-neon-cyan transition-all active:scale-95 shadow-xl"
         >
-          Request_Access
+          Get the checklist
         </button>
       </form>
     </div>
