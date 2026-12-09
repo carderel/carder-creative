@@ -119,6 +119,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
         title: post.metaTitle,
         description: post.metaDescription,
         jsonLd: blogPostJsonLd(post),
+        ogType: 'article' as const,
+        article: { publishedTime: post.datePublished, modifiedTime: post.dateModified },
       },
     ])
   ),

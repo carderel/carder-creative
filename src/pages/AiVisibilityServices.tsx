@@ -5,7 +5,7 @@ import { AI_VISIBILITY_SERVICE } from '../data/servicePages';
 import type { NeedSlug } from '../data/inquiry';
 
 interface Props {
-  onOpenContact: (need: NeedSlug) => void;
+  onOpenContact: (need: NeedSlug, tier?: string) => void;
   onOpenChecklist: () => void;
 }
 
@@ -20,7 +20,7 @@ const AiVisibilityServices: React.FC<Props> = ({ onOpenContact, onOpenChecklist 
     extraSections={
       <>
         <Methodology />
-        <Pricing onOpenDiagnostic={() => onOpenContact('ai-visibility')} />
+        <Pricing onOpenTier={(tierName) => onOpenContact('ai-visibility', tierName)} />
       </>
     }
   />

@@ -133,7 +133,8 @@ console.log(`prerender: ${ROUTES.length} routes written.`);
 
 // sitemap.xml: expand the BLOG_URLS marker in public/sitemap.xml with entries
 // generated from the post registry. The static pages stay hand-maintained (their
-// lastmod is a human judgement); only the blog section is derived.
+// lastmod is the git last-commit date of the route's page/data source files);
+// only the blog and case study sections are derived.
 const SITEMAP_MARKER = '<!-- BLOG_URLS -->';
 const CASE_STUDY_SITEMAP_MARKER = '<!-- CASE_STUDY_URLS -->';
 const sitemapTemplate = readFileSync(resolve(__dirname, 'public/sitemap.xml'), 'utf-8');

@@ -49,9 +49,13 @@ function AppRoutes() {
 
   // Category preselected in the modal form; undefined = generic diagnostic.
   const [modalNeed, setModalNeed] = useState<NeedSlug | undefined>(undefined);
+  // Pricing tier name when the modal was opened from a tier button.
+  const [modalTier, setModalTier] = useState<string | undefined>(undefined);
 
-  const openDiagnostic = () => { setModalNeed(undefined); setIsDiagnosticOpen(true); };
-  const openContact = (need: NeedSlug) => { setModalNeed(need); setIsDiagnosticOpen(true); };
+  // Every openDiagnostic caller is a "Free Intro Call" button (the modal heading
+  // reads BOOK A FREE INTRO CALL), so no-need = intro-call intent.
+  const openDiagnostic = () => { setModalNeed(undefined); setModalTier(undefined); setIsDiagnosticOpen(true); };
+  const openContact = (need: NeedSlug, tier?: string) => { setModalNeed(need); setModalTier(tier); setIsDiagnosticOpen(true); };
   const closeDiagnostic = () => setIsDiagnosticOpen(false);
 
   const openChecklist = () => setIsChecklistOpen(true);
@@ -91,7 +95,12 @@ function AppRoutes() {
               <span className="text-transparent bg-clip-text vapor-gradient">{modalNeed ? 'THE PROBLEM' : 'INTRO CALL'}</span>
             </h2>
             {/* key remounts the form so a new preset takes effect */}
-            <ContactForm key={modalNeed ?? 'diagnostic'} defaultNeed={modalNeed} />
+            <ContactForm
+              key={`${modalNeed ?? 'diagnostic'}|${modalTier ?? ''}`}
+              defaultNeed={modalNeed}
+              intent={modalNeed ? undefined : 'intro-call'}
+              tier={modalTier}
+            />
           </div>
         </Modal>
         {/* Pop-up Checklist Form */}

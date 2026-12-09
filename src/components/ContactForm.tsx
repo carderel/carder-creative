@@ -12,7 +12,15 @@ interface ContactFormProps {
    *  form reads ?need=<slug> from the URL after mount (never during render, so
    *  the prerendered HTML and the first client render stay identical). */
   defaultNeed?: NeedSlug;
+  /** 'intro-call' when opened from a Free Intro Call button: the phone-call
+   *  option starts checked and the notification subject names the request. */
+  intent?: 'intro-call';
+  /** Pricing tier name when opened from a tier button; sent as `tier`. */
+  tier?: string;
 }
+
+// Matches the "Free Intro Call" button label; used only in the owner's email.
+const INTRO_CALL_LABEL = 'Free Intro Call';
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'phone', string>>;
 
@@ -23,14 +31,15 @@ const inputClass =
   'w-full bg-transparent border-b border-white/20 py-3 text-white font-bold placeholder:text-white/30 focus:border-neon-cyan outline-none transition-all aria-[invalid=true]:border-red-400';
 const errorClass = 'mt-2 text-red-400 text-xs font-bold';
 
-const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed }) => {
+const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed, intent, tier }) => {
+  const isIntroCall = intent === 'intro-call';
   const uid = useId();
   const id = (field: string) => `${uid}-${field}`;
   const { search } = useLocation();
   const needRef = useRef<HTMLSelectElement>(null);
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [wantsCall, setWantsCall] = useState(false);
+  const [wantsCall, setWantsCall] = useState(isIntroCall);
   const [errors, setErrors] = useState<FieldErrors>({});
 
   // Preselect the category from ?need= after mount. Writing the DOM value of an
@@ -69,7 +78,13 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed }) => {
     setStatus('submitting');
     const formData = new FormData(form);
     const needSlug = String(formData.get('need') ?? '');
-    const need = needLabel(needSlug) ?? 'Not specified';
+    const needSelected = needLabel(needSlug);
+    const need = needSelected ?? 'Not specified';
+    const subjectTopic = [
+      isIntroCall ? INTRO_CALL_LABEL : needSelected,
+      tier,
+      isIntroCall ? needSelected : undefined,
+    ].filter(Boolean).join(': ') || need;
 
     // Human-readable keys: these become the field names in the owner's email.
     const payload: Record<string, string> = {
@@ -81,7 +96,9 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed }) => {
       phone_call_requested: wantsCall ? 'Yes' : 'No',
       phone: wantsCall ? String(formData.get('phone') ?? '').trim() : '',
       page: window.location.pathname,
-      _subject: `New inquiry: ${need}`,
+      ...(isIntroCall ? { request: INTRO_CALL_LABEL } : {}),
+      ...(tier ? { tier } : {}),
+      _subject: `New inquiry: ${subjectTopic}`,
     };
 
     try {
@@ -98,6 +115,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed }) => {
           lead_type: 'inquiry',
           need: isNeedSlug(needSlug) ? needSlug : 'none',
           phone_call_requested: wantsCall ? 'yes' : 'no',
+          ...(isIntroCall ? { request: 'intro_call' } : {}),
+          ...(tier ? { tier } : {}),
           page_path: window.location.pathname,
         });
       }
@@ -125,7 +144,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed }) => {
         </p>
         <button
           type="button"
-          onClick={() => { setStatus('idle'); setWantsCall(false); }}
+          onClick={() => { setStatus('idle'); setWantsCall(isIntroCall); }}
           className="mt-10 text-neon-purple font-black uppercase text-[10px] tracking-[0.3em] hover:text-white transition-colors"
         >
           [Send another message]

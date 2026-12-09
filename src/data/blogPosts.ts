@@ -14,6 +14,7 @@ import aiSearchColumbusMd from '../content/blog/ai-search-columbus-how-local-bus
 import platformsComparedMd from '../content/blog/chatgpt-perplexity-google-ai-overviews-compared.md?raw';
 
 const SITE_URL = 'https://cardercreative.com'; // hardcoded to avoid a circular import with siteMeta.ts
+const DEFAULT_POST_IMAGE = `${SITE_URL}/og-image.png`;
 
 export interface BlogPost {
   slug: string; // e.g. 'what-ranking-in-chatgpt-really-means' (no slashes)
@@ -21,6 +22,13 @@ export interface BlogPost {
   metaTitle: string; // <title> tag (~60 chars max)
   metaDescription: string; // meta description (~155 chars max)
   datePublished: string; // ISO date, e.g. '2026-08-04'
+  /** ISO date of the last real edit. No frontmatter field exists, so this is the
+   *  git last-commit date of the post's .md file, recorded as data. Update it when
+   *  you edit a post. */
+  dateModified: string;
+  /** Optional absolute image URL for BlogPosting.image / og:image. Falls back to
+   *  the site default OG image. */
+  image?: string;
   tags: string[];
   markdown: string; // raw .md source (frontmatter + body)
 }
@@ -33,6 +41,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       "AI visibility tools track brand mentions, citations, and share of voice across sampled AI prompts. Here's what LLM rank tracking actually measures.",
     datePublished: '2026-08-04',
+    dateModified: '2026-11-04',
     tags: [
       'AI visibility',
       'LLM visibility tracking',
@@ -50,6 +59,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       'Generative Engine Optimization means making your content visible and citable inside AI answers. What GEO is, what works, what to do first.',
     datePublished: '2026-08-18',
+    dateModified: '2026-11-27',
     tags: [
       'GEO',
       'generative engine optimization',
@@ -69,6 +79,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       'GPTBot, ClaudeBot, and PerplexityBot are crawling your site right now. What each one does, what they look for, and what to do about it.',
     datePublished: '2026-08-18',
+    dateModified: '2026-11-04',
     tags: [
       'AI crawlers',
       'GPTBot',
@@ -89,6 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       'ChatGPT, Perplexity, and AI Overviews do not pick businesses at random. How trust signals, citations, and entity consistency drive AI answers.',
     datePublished: '2026-08-18',
+    dateModified: '2026-11-04',
     tags: [
       'AI recommendations',
       'AI trust signals',
@@ -108,6 +120,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       'Before you buy an AI visibility tool, run this 10-point audit: crawlability, entity consistency, content structure, citations, measurement.',
     datePublished: '2026-08-18',
+    dateModified: '2026-11-27',
     tags: [
       'AI visibility audit',
       'AI search visibility',
@@ -127,6 +140,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       'How do Columbus and Central Ohio businesses get recommended by ChatGPT, Google AI Overviews, and Perplexity? The local signals that actually matter.',
     datePublished: '2026-08-18',
+    dateModified: '2026-11-04',
     tags: [
       'AI search Columbus',
       'AI visibility Columbus',
@@ -146,6 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       "ChatGPT, Perplexity, Google AI Overviews, Gemini, and Copilot pick sources differently. Here's what drives AI citations on each platform, plainly explained.",
     datePublished: '2026-08-18',
+    dateModified: '2026-11-04',
     tags: [
       'AI visibility',
       'generative engine optimization',
@@ -174,6 +189,10 @@ export function blogPostUrl(post: BlogPost): string {
   return `${SITE_URL}/blog/${post.slug}/`;
 }
 
+export function blogPostImage(post: BlogPost): string {
+  return post.image ?? DEFAULT_POST_IMAGE;
+}
+
 // BlogPosting JSON-LD for a post. Author/publisher reference the global
 // Organization node (@id) defined in index.html.
 export function blogPostJsonLd(post: BlogPost): object {
@@ -186,7 +205,8 @@ export function blogPostJsonLd(post: BlogPost): object {
     description: post.metaDescription,
     url,
     datePublished: post.datePublished,
-    dateModified: post.datePublished,
+    dateModified: post.dateModified,
+    image: blogPostImage(post),
     author: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },

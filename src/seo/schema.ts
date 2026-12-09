@@ -17,6 +17,7 @@ export const BUSINESS_GRAPH: object[] = [
     '@id': 'https://cardercreative.com/#business',
     name: 'Carder Creative',
     url: 'https://cardercreative.com/',
+    image: 'https://cardercreative.com/logo.png',
     telephone: '+1-614-809-5565',
     address: { '@type': 'PostalAddress', addressLocality: 'Columbus', addressRegion: 'OH', addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: 39.9612, longitude: -82.9988 },

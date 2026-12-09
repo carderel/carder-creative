@@ -6,13 +6,6 @@
 
 import type { ReactNode } from 'react';
 
-// Draft copy uses spaced-hyphen dashes ("word  -  word"); normalize them to a
-// real em dash. List markers are safe: they sit at line start (preceded by \n,
-// not a space), so / +- +/ never matches them.
-function normalizeDashes(text: string): string {
-  return text.replace(/ +- +/g, ' — ');
-}
-
 // Strips the leading `---\n...\n---` frontmatter block, returning the body.
 export function stripFrontmatter(raw: string): string {
   const match = raw.match(/^---\n[\s\S]*?\n---\n/);
@@ -83,7 +76,8 @@ export interface ParsedArticle {
 // Parses a raw .md source (frontmatter + body) into the H1 title and the
 // rendered body. Pure: same string in, same tree out, on server and client.
 export function parseArticle(raw: string): ParsedArticle {
-  const body = normalizeDashes(stripFrontmatter(raw));
+  // Spaced hyphens ("word - word") stay as written: no em dash conversion (repo rule).
+  const body = stripFrontmatter(raw);
   const lines = body.split('\n');
 
   let title = '';

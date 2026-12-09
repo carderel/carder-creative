@@ -3,11 +3,12 @@ import { PRICING_TIERS } from '../data/pricingTiers';
 import { contactHref } from '../data/inquiry';
 
 interface PricingProps {
-  onOpenDiagnostic: () => void;
+  /** Opens the inquiry modal for the clicked tier (receives tier.name). */
+  onOpenTier: (tierName: string) => void;
 }
 
 
-const Pricing: React.FC<PricingProps> = ({ onOpenDiagnostic }) => {
+const Pricing: React.FC<PricingProps> = ({ onOpenTier }) => {
   return (
     <section id="pricing-section" className="py-16 bg-dark-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +61,7 @@ const Pricing: React.FC<PricingProps> = ({ onOpenDiagnostic }) => {
               </ul>
               
               <button
-                onClick={onOpenDiagnostic}
+                onClick={() => onOpenTier(tier.name)}
                 className={`w-full py-5 px-8 font-black uppercase tracking-[0.2em] text-xs text-center transition-all ${
                   tier.highlighted 
                   ? 'bg-dark-bg text-white hover:bg-neon-cyan hover:text-dark-bg' 

@@ -5,6 +5,7 @@
 
 import type { NeedSlug } from './inquiry';
 import { FOCUSED_DIAGNOSTIC } from './focusedDiagnostic';
+import { PRICING_TIERS, type PricingTier } from './pricingTiers';
 
 const SITE_URL = 'https://cardercreative.com'; // hardcoded to avoid a circular import with siteMeta.ts
 
@@ -76,6 +77,34 @@ export interface ServicePageData {
   /** Closing contact section copy. */
   ctaHeading: [string, string];
   ctaBody: string;
+  /** Published price tiers emitted as Service.hasOfferCatalog (AI visibility page only). */
+  pricingTiers?: PricingTier[];
+}
+
+// '$1,500' -> '1500'. Only prices published in pricingTiers.ts reach this.
+function tierPriceValue(price: string): string {
+  return price.replace(/[^0-9.]/g, '');
+}
+
+function tierOfferCatalog(name: string, url: string, tiers: PricingTier[]): object {
+  return {
+    '@type': 'OfferCatalog',
+    name,
+    itemListElement: tiers.map((tier) => {
+      const price = tierPriceValue(tier.price);
+      const isMonthly = tier.duration.toUpperCase().includes('MONTH');
+      return {
+        '@type': 'Offer',
+        name: tier.name,
+        price,
+        priceCurrency: 'USD',
+        url,
+        ...(isMonthly
+          ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: 'MON' } }
+          : {}),
+      };
+    }),
+  };
 }
 
 // Builds [Service, FAQPage] JSON-LD for a service page. Provider references the
@@ -101,6 +130,9 @@ export function serviceJsonLd(data: ServicePageData): object[] {
               priceCurrency: 'USD',
             },
           }
+        : {}),
+      ...(data.pricingTiers?.length
+        ? { hasOfferCatalog: tierOfferCatalog(data.title.split('|')[0].trim(), url, data.pricingTiers) }
         : {}),
     },
     {
@@ -283,4 +315,5 @@ export const AI_VISIBILITY_SERVICE: ServicePageData = {
   },
   ctaHeading: ['BOOK A FREE', 'INTRO CALL'],
   ctaBody: 'A free 30-minute call. We surface visible issues and frame the opportunity, with no obligation.',
+  pricingTiers: PRICING_TIERS,
 };

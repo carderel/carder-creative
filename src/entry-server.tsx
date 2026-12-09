@@ -83,10 +83,12 @@ export function blogSitemapEntries(): string {
     ['  <url>', `    <loc>${loc}</loc>`, `    <lastmod>${lastmod}</lastmod>`,
      `    <priority>${priority}</priority>`, '  </url>'].join('\n');
 
-  const indexLastmod = posts.length ? posts[0].datePublished : '2026-08-04';
+  const indexLastmod = posts.length
+    ? posts.map((post) => post.dateModified).sort().at(-1)!
+    : '2026-08-04';
   return [
     entry(`${SITE_URL}/blog/`, indexLastmod, '0.7'),
-    ...posts.map((post) => entry(blogPostUrl(post), post.datePublished, '0.7')),
+    ...posts.map((post) => entry(blogPostUrl(post), post.dateModified, '0.7')),
   ].join('\n');
 }
 
