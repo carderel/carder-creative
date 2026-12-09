@@ -1,8 +1,8 @@
 // Pages Function: /api/checklist
 //
-// POST {email, website?} -> { token }: a signed download token valid for 24 hours.
+// POST {email, hp_field?} -> { token }: a signed download token valid for 24 hours.
 // The POST must carry a JSON body with a plausible email, an empty honeypot
-// (`website`), and an Origin (or Referer) on an allowed host; otherwise 400/403.
+// (`hp_field`), and an Origin (or Referer) on an allowed host; otherwise 400/403.
 // GET ?token=... -> the checklist PDF when the token is valid and unexpired, else 403.
 //
 // Token = base64url(expiry) + '.' + base64url(HMAC-SHA256(expiry)), where expiry is
@@ -113,7 +113,7 @@ async function checkLeadRequest(request: Request): Promise<Response | null> {
     return text('Bad request', 400);
   }
   if (!body || typeof body !== 'object') return text('Bad request', 400);
-  const { email, website } = body as { email?: unknown; website?: unknown };
+  const { email, hp_field: website } = body as { email?: unknown; hp_field?: unknown };
   if (typeof email !== 'string' || email.length > 254 || !EMAIL_RE.test(email.trim())) {
     return text('Bad request', 400);
   }

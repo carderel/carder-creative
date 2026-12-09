@@ -17,7 +17,7 @@ const ChecklistForm = () => {
       const res = await fetch('/api/checklist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, website }),
+        body: JSON.stringify({ email, hp_field: website }),
       });
       if (!res.ok) return null;
       const { token } = (await res.json()) as { token?: unknown };
@@ -34,8 +34,8 @@ const ChecklistForm = () => {
 
     const formData = new FormData(e.currentTarget);
     const email = String(formData.get('email') ?? '');
-    const website = String(formData.get('website') ?? '');
-    // `website` is a honeypot; Formspree also drops submissions with `_gotcha` set.
+    const website = String(formData.get('hp_field') ?? '');
+    // `hp_field` is a honeypot; Formspree also drops submissions with `_gotcha` set.
     const data = { email, _gotcha: website };
 
     // Start UI progress animation
@@ -155,7 +155,7 @@ const ChecklistForm = () => {
 
         {/* Honeypot: hidden from people and assistive tech; bots that fill it get no token. */}
         <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          <input type="text" name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
         </div>
 
         {status === 'error' && (
