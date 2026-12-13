@@ -20,7 +20,7 @@ tags:
 
 AI answer engines have changed the way people find information online. When someone types a question into ChatGPT, Google AI Overviews, or Perplexity, they don't get a list of ten blue links. They get a synthesized answer  -  drawn from sources the AI determined were credible, clear, and relevant. Whether your business is part of that answer depends on how well your content is structured, how consistently your entity information appears across the web, and how trustworthy your content signals are.
 
-That is what Generative Engine Optimization (GEO) is about. And it matters more than most businesses currently recognize: 58% of users have already replaced traditional search with AI for product and service discovery.
+That is what Generative Engine Optimization (GEO) is about. And it matters more than most businesses recognize: buyers ask AI tools for product and service recommendations, alongside traditional search.
 
 ---
 
@@ -53,19 +53,19 @@ You also cannot optimize your way to a guaranteed AI citation the way you might 
 
 ## What AI Answer Engines Actually Reward
 
-Research into AI citation behavior shows consistent patterns. These are not guesses  -  they are observable tendencies that businesses and content teams can act on.
+The points below are tendencies. Test each one on your own site before you rely on it.
 
-**Original data and statistics.** Content that includes specific statistics and data points increases AI citation visibility by up to 33.9%. AI systems cannot generate original data. When they need a number to support a synthesized answer, they cite the source that has one. If your content includes original research, survey data, case study results, or documented benchmarks, you become a source the AI has reason to reference.
+**Original data and statistics.** Content with specific numbers and data points gives an AI answer something concrete to quote. AI systems cannot generate original data. When they need a number to support a synthesized answer, they cite the source that has one. If your content includes original research, survey data, case study results, or documented benchmarks, you become a source the AI has reason to reference.
 
-**Expert attribution.** Named expert quotes boost AI citation rates by up to 32%. AI systems favor content that reflects genuine expertise and real human perspective. Attribution to named individuals  -  particularly people with documented professional authority in a field  -  signals credibility that anonymous or generic content cannot replicate.
+**Expert attribution.** Named expert quotes give content a clear author to credit. AI systems favor content that reflects genuine expertise and real human perspective. Attribution to named individuals  -  particularly people with documented professional authority in a field  -  signals credibility that anonymous or generic content cannot replicate.
 
-**Clear, fluent writing.** This sounds obvious, but the data supports it: clear and fluent writing improves citation rates by up to 30%. AI systems evaluate readability. Dense, jargon-heavy, or poorly structured content is harder to parse and less likely to be surfaced as a reliable source for a generated answer.
+**Clear, fluent writing.** This sounds obvious, but clear, fluent writing is easier for AI systems to parse and quote. AI systems evaluate readability. Dense, jargon-heavy, or poorly structured content is harder to parse and less likely to be surfaced as a reliable source for a generated answer.
 
-**Structured formatting.** Sites that use clear headers, definition lists, comparison tables, and FAQ sections receive 2.3x more citations than sites without that structure. When an AI is generating an answer to a specific question, content formatted to match common question patterns  -  especially FAQ sections and definition blocks  -  is easier to draw from.
+**Structured formatting.** Clear headers, definition lists, comparison tables, and FAQ sections make a page easier to pull answers from. When an AI is generating an answer to a specific question, content formatted to match common question patterns  -  especially FAQ sections and definition blocks  -  is easier to draw from.
 
-**Topical depth over breadth.** Sites demonstrating deep expertise in a narrow topic perform 3.6x better in AI citation behavior than generalist sites. Covering twenty topics at a surface level is a worse strategy than covering one topic thoroughly. AI systems reward genuine topical authority, which takes time and consistent content investment to build.
+**Topical depth over breadth.** Deep expertise in one narrow topic gives AI systems more to draw on than broad, thin coverage. Covering twenty topics at a surface level is a worse strategy than covering one topic thoroughly. AI systems reward genuine topical authority, which takes time and consistent content investment to build.
 
-**Citations to authoritative external sources.** Content that cites credible external sources improves its own AI visibility by approximately 30%. Referencing authoritative sources is not just good practice  -  it is a signal that your content is well-researched and connected to the broader information ecosystem AI systems index.
+**Citations to authoritative external sources.** Content that cites credible external sources is easier to verify. Referencing authoritative sources is good practice, and it signals that your content is well-researched and connected to the broader information ecosystem AI systems index.
 
 **Consistent entity data.** AI systems synthesize information about businesses and organizations across multiple sources. If your business name, address, phone number, category, and descriptions are inconsistent across your website, Google Business Profile, and third-party directories, that inconsistency degrades your entity signals and reduces how confidently an AI can reference you.
 
@@ -110,7 +110,7 @@ These are prioritized. Start at the top.
 Not keyword-stuffed pages  -  genuine answers to genuine questions. What does your service include? How does the process work? What does it cost? How does your approach differ from standard options? These are the questions that appear in AI-generated answers about your category.
 
 **2. Add original statistics, data points, and documented results.**
-Survey your customers. Document case study outcomes. Track industry data relevant to your niche and publish your analysis. Original data is among the highest-value assets in AI-powered discovery because AI systems cannot generate it  -  they can only cite it.
+Survey your customers. Document case study outcomes, as the [Steel Box Direct case study](/case-studies/steel-box-direct/) does, including the limits of its data. Track industry data relevant to your niche and publish your analysis. Original data is among the highest-value assets in AI-powered discovery because AI systems cannot generate it  -  they can only cite it.
 
 **3. Include named expert attribution.**
 Quote your own team members by name and role. Attribute claims to specific people with relevant expertise. This is one of the clearest signals of genuine authority in a piece of content.
@@ -128,7 +128,7 @@ Your business name, address, phone number, primary category, and business descri
 Google, Yelp, and industry-specific review aggregators are heavily indexed by AI answer engines. Current, detailed, and numerous reviews are a visibility signal  -  not just for traditional search, but for AI-powered discovery. Volume and recency both matter.
 
 **8. Implement structured data markup.**
-Schema markup for your organization, products, services, FAQs, and local business information helps both traditional search engines and AI systems understand what your content is about. If you have not implemented schema markup, this is a high-value, one-time investment that improves clarity across every search surface.
+Schema markup for your organization, products, services, FAQs, and local business information states those facts in a standard format that search engines and AI systems can read. It is a small, one-time task. It has not been shown to change whether AI systems cite a business, so treat it as hygiene.
 
 ---
 

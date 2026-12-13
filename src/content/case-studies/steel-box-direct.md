@@ -28,7 +28,7 @@ A new site had to win buyers in a market that established dealers and national m
 
 ## The playbook: 4 moves
 
-**1. Answer one buyer question per page, in the first lines.** Each page opens with a direct answer, then the detail, then FAQs with structured data. The same format wins Google snippets and gets quoted by AI engines.
+**1. Answer one buyer question per page, in the first lines.** Each page opens with a direct answer, then the detail, then FAQs with structured data. The same format fits Google snippets and gives AI engines a direct answer to draw on.
 
 ::figure city
 
@@ -36,7 +36,7 @@ A new site had to win buyers in a market that established dealers and national m
 
 ::figure product
 
-**3. Make the site easy for AI engines to read and trust.** Plain-language answers, structured data on every page, a dedicated /ai-info/ page, fast static pages with almost no JavaScript, and Google reviews as an outside trust signal.
+**3. Make the site easy for AI engines to read.** Plain-language answers, structured data on every page, a dedicated /ai-info/ page, fast static pages with almost no JavaScript, and Google reviews as an outside trust signal.
 
 **4. Treat accuracy as a ranking asset.** Every new page or claim is checked against reputable sources by someone other than its author before it goes live. Prices come from one data source and always carry a disclaimer. Over 1,200 automated tests run before every release, and every release ends with a check of the live site. One wrong spec costs trust with buyers and with AI engines, so the system makes errors hard to publish.
 
@@ -68,11 +68,11 @@ Impressions grew about 6 times from July (3,412) to November (21,292 in 25 days)
 
 ## How AI engines started recommending the site
 
-The clearest win came from AI answers. On day 44, Gemini answered "Cincinnati shipping containers" with 3 established competitors and did not mention the site. About 4 days later, after the site added plain-language answers, structured data and Google reviews, the owner ran the same question again and Gemini recommended the site. That second answer was not saved.
+The clearest win came from AI answers. On day 44, Gemini answered "Cincinnati shipping containers" with 3 established competitors and did not mention the site. About 4 days later, after the site added plain-language answers, structured data and Google reviews, the owner ran the same question again and Gemini recommended the site. Three changes landed in the same window, so this one test cannot show which one mattered. That second answer was not saved.
 
 - **Gemini:** from left out (day 44) to recommended in the owner's own test (about day 48).
 - **ChatGPT:** sent its first visitor on 2026-07-25 and its first form lead on 2026-10-26. From Oct 1 to Nov 26 it sent 7 form leads. Google organic sent 3 form leads and 5 phone clicks.
-- **Why it worked:** AI engines quote pages that answer the question directly and that other sources trust. Plain answers, structured data and real reviews gave them both.
+- **Likely reason:** AI engines tend to quote pages that give the answer at the top and that other sources trust. Plain answers, structured data and real reviews may have helped on both counts. One test cannot prove the cause.
 
 ## Leads with zero ad spend
 

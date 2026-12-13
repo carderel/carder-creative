@@ -18,7 +18,7 @@ tags:
 
 # ChatGPT vs. Perplexity vs. Google AI Overviews: How Each One Decides What to Cite
 
-No. ChatGPT, Perplexity, Google AI Overviews, Gemini, and Microsoft Copilot each retrieve information differently, weigh different signals, and cite sources at very different rates. A page that gets cited constantly in Perplexity may never appear in ChatGPT, and a business ranking on page one of Google may be invisible in an AI Overview for the same search.
+ChatGPT, Perplexity, Google AI Overviews, Gemini, and Microsoft Copilot each use their own retrieval methods, weigh different signals, and cite sources at different rates. A page that gets cited constantly in Perplexity may never appear in ChatGPT, and a business ranking on page one of Google may be invisible in an AI Overview for the same search.
 
 That is not a technicality. It changes what "getting found by AI" actually requires, and it means a single tactic will not work the same way everywhere.
 

@@ -23,7 +23,7 @@ tags:
 
 # Is Your Business Visible to AI? A Practical 10-Point Audit
 
-Most businesses asking "why aren't we showing up in AI results?" have not checked the basics yet. Research shows 78% of businesses report zero visibility in AI-generated answers. That number is high, but it is not surprising once you understand how AI systems decide what to recommend.
+Many businesses asking "why aren't we showing up in AI results?" have not checked the basics yet. Once you understand how AI systems decide what to recommend, the gap makes more sense.
 
 AI systems do not pull results from a ranked list the way Google does. They synthesize information from sources they have been able to find, read, understand, and verify. If your business fails at any one of those stages, it is invisible  -  regardless of how good your product or service actually is.
 
@@ -117,7 +117,7 @@ Being crawled is necessary, but not sufficient. AI systems need to be able to in
 
 #### 5. Structured Data (Schema Markup)
 
-**What it is:** Schema markup is a standardized vocabulary you add to your website's HTML that formally declares what your business is, where it is located, what it offers, and how to contact it. It removes ambiguity for AI systems by making your business's attributes machine-readable rather than requiring inference from prose.
+**What it is:** Schema markup is a standardized vocabulary you add to your website's HTML that declares what your business is, where it is located, what it offers, and how to contact it. It states those facts in a format machines can read.
 
 **What to check:**
 - Use Google's Rich Results Test (search.google.com/test/rich-results) on your homepage and key service pages.
@@ -125,7 +125,7 @@ Being crawled is necessary, but not sufficient. AI systems need to be able to in
 - Better: add `Service` schema to service pages, `FAQPage` schema to FAQ sections, and `Review` or `AggregateRating` schema where you display ratings.
 - Check that your schema is free of validation errors.
 
-**Practical note:** Schema markup is not a ranking signal in traditional SEO in the same way that it signals clarity to AI systems. Think of it as the formal version of what your site says in prose  -  structured data removes the need for AI to guess.
+**Practical note:** Schema is low-cost hygiene and has not been shown to earn citations. Ahrefs compared 1,885 pages that added schema with 4,000 that did not. ChatGPT and Google AI Mode showed no clear citation lift, and Google AI Overviews showed a small decline ([Ahrefs](https://ahrefs.com/blog/schema-ai-citations/)). Add it for accuracy, and do not count on it to earn citations.
 
 ---
 
@@ -150,7 +150,7 @@ AI systems do not take your website's word for it. They cross-reference what you
 
 #### 7. Review Presence
 
-**What it is:** Reviews are one of the most powerful trust signals in AI-powered discovery. Businesses with active review profiles are cited in AI answers at a dramatically higher rate than those without them. Research from studies of AI-generated local results shows that businesses with active profiles appear in 75.3% of AI answers, compared to only 1% for businesses with no active review presence.
+**What it is:** Reviews are a strong trust signal in AI-powered discovery. Businesses with active review profiles tend to appear in more AI answers than businesses with no review presence.
 
 **What to check:**
 - When did you last receive a new review on Google Business Profile? Is your profile complete  -  hours, photos, services, description?
@@ -163,7 +163,7 @@ AI systems do not take your website's word for it. They cross-reference what you
 
 #### 8. Third-Party Mentions and Citations
 
-**What it is:** An AI system citing your business in a response is, in part, repeating what it has learned from third-party sources. If the only web pages that mention your business are your own, the AI system has a thin corroboration trail. Research shows content that cites authoritative sources performs 25% better in AI responses  -  and the same logic applies in reverse to businesses being cited by authoritative sources.
+**What it is:** An AI system citing your business in a response is, in part, repeating what it has learned from third-party sources. If the only web pages that mention your business are your own, the AI system has a thin corroboration trail. Content that cites authoritative sources is easier to trust, and the same logic applies to businesses that authoritative sources mention.
 
 **What to check:**
 - Search your business name in Google (in quotes) and review what third-party pages appear  -  local news, industry publications, association directories, partner websites, press mentions.
@@ -182,7 +182,7 @@ The final stage is whether an AI system has sufficient, well-organized informati
 
 #### 9. Question-Answering Content
 
-**What it is:** AI systems are optimized to answer questions. When a user asks a commercially relevant question  -  "what does X service cost," "how long does Y take," "what's the difference between X and Y provider types"  -  AI systems look for content that directly answers those questions. Sites using FAQs, comparison tables, and clear headers receive 2.3x more AI citations than those without. Including original statistics and data can boost AI visibility by up to 33.9%.
+**What it is:** AI systems are optimized to answer questions. When a user asks a commercially relevant question  -  "what does X service cost," "how long does Y take," "what's the difference between X and Y provider types"  -  AI systems look for content that directly answers those questions. FAQs, comparison tables, and clear headers make direct answers easier for AI systems to pull. Original statistics and data give AI systems something specific to cite.
 
 **What to check:**
 - Do your service pages answer the questions a prospective customer would ask before buying? Specifically: pricing ranges or factors, timeline expectations, process overview, what differentiates your approach.
@@ -203,7 +203,7 @@ The final stage is whether an AI system has sufficient, well-organized informati
 - Review your server logs for visits from GPTBot (OpenAI), PerplexityBot, and OAI-SearchBot. This tells you whether AI systems are actively crawling your site.
 - Manually test: open ChatGPT, Perplexity, and Google AI Overviews and enter the three to five queries your customers are most likely to use when searching for your category of service in your market. Does your business appear? What sources are cited?
 
-**Why this matters:** Establishing a measurement baseline now  -  before you make changes  -  lets you attribute improvement to specific actions later. Without a baseline, you are optimizing blind.
+**Why this matters:** Establishing a measurement baseline now  -  before you make changes  -  lets you attribute improvement to specific actions later. Without a baseline, you are optimizing blind. For a worked example of channel-level lead tracking, see the [Steel Box Direct case study](/case-studies/steel-box-direct/), which splits leads by source and notes where the counts are uncertain.
 
 ---
 
@@ -236,7 +236,7 @@ Work through the stages in order. A business that fails Find-stage items should 
 
 2. **Then Understand.** Clean up entity inconsistencies across directories, add or fix schema markup, and sharpen the clarity of your homepage and service page copy. This work compounds  -  consistent entity signals build over time as crawlers index updated information.
 
-3. **Then Trust.** Build a sustainable review request process and identify the third-party citation gaps you can realistically address. Trust signals are the most time-intensive to build but among the highest-value investments. That 75.3% vs. 1% citation gap between businesses with active review profiles and those without is a striking illustration of how much weight AI systems place on corroboration.
+3. **Then Trust.** Build a sustainable review request process and identify the third-party citation gaps you can realistically address. Trust signals are the most time-intensive to build but among the highest-value investments. The citation gap between businesses with active review profiles and those without shows how much weight AI systems place on corroboration.
 
 4. **Then Recommend.** Improve the depth and structure of your content to answer real customer questions. Add FAQs, comparison content, and structured headings. This is ongoing work  -  not a one-time fix.
 
@@ -246,7 +246,7 @@ Work through the stages in order. A business that fails Find-stage items should 
 
 ## Closing
 
-Zero-click searches reached 69% in 2025. When AI summaries appear at the top of results, organic click-through rates drop by 61%. Those numbers sound alarming, but they point in one direction: being cited in the AI answer is more valuable than ranking below it. Brands cited in AI responses see 38% more organic clicks and 39% more paid clicks compared to those that are not cited.
+Zero-click searches are common, and AI summaries at the top of results pull clicks away from the listings below them. Those trends point one way: being cited in the AI answer is more valuable than ranking below it.
 
 AI visibility is not a separate discipline from good SEO and good content marketing. It is the same discipline  -  crawlability, entity consistency, content clarity, citations, reputation, and measurement  -  viewed through the lens of how AI-powered discovery works.
 

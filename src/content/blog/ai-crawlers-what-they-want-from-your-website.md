@@ -37,11 +37,13 @@ Not all AI crawlers are doing the same job. There are two fundamentally differen
 
 **Training crawlers**  -  such as GPTBot and ClaudeBot  -  harvest content from across the web to build and update the knowledge base of large language models. When a training crawler reads your site, it may use that content to help a model understand your industry, your products, or how businesses like yours describe themselves. Being read by a training crawler does not mean you will be cited or recommended in AI answers. The content gets absorbed into model weights. There is no direct feedback loop to your website.
 
-**Search and retrieval crawlers**  -  such as OAI-SearchBot and PerplexityBot  -  operate more like traditional search indexing. They are continuously reading web content to power real-time AI search results. When these crawlers read your page and judge it relevant, you may appear as a cited source in AI-generated answers. That citation can send actual referral traffic back to your site.
+**Search and retrieval crawlers**, such as OAI-SearchBot, Claude-SearchBot, and PerplexityBot, operate more like traditional search indexing. They keep reading web content to power real-time AI search results. When these crawlers read your page and judge it relevant, you may appear as a cited source in AI-generated answers. That citation can send actual referral traffic back to your site.
 
-The practical difference shows up in the data. Crawl-to-refer ratios measure how often a crawler visits compared to how often it sends traffic back. Anthropic's ratio is nearly 50,000:1  -  ClaudeBot crawls an enormous volume of content and sends very little traffic in return, because its primary function is training, not search. OpenAI's combined ratio sits around 887:1. Perplexity's is approximately 118:1  -  meaning PerplexityBot is, by a wide margin, the crawler most likely to generate an actual referral visit from an AI answer.
+**User-triggered fetchers**, such as Claude-User and Perplexity-User, load a page when a person asks an assistant about it. Perplexity says its fetcher can ignore robots.txt rules, since a user asked for the page.
 
-If your goal is [AI search visibility](/ai-visibility-services/) and real clicks from AI-powered discovery, PerplexityBot and OAI-SearchBot are the crawlers most worth understanding.
+The practical difference shows up in the data. Crawl-to-refer ratios compare how often a crawler visits with how often it sends traffic back. In Cloudflare's crawl data for January to July 2025 ([Cloudflare](https://blog.cloudflare.com/crawlers-click-ai-bots-training/)), Anthropic's crawlers sent back the least traffic per crawl. ClaudeBot reads a large volume of content because its main job is training, not search. PerplexityBot sent back more referral traffic per crawl than OpenAI or Anthropic's crawlers, which makes it the most likely of the three to produce a referral visit from an AI answer.
+
+If your goal is [AI search visibility](/ai-visibility-services/) and real clicks from AI-powered discovery, OAI-SearchBot, Claude-SearchBot, and PerplexityBot are the search crawlers most worth understanding, because each one feeds AI answers.
 
 ---
 
@@ -52,11 +54,12 @@ If your goal is [AI search visibility](/ai-visibility-services/) and real clicks
 | GPTBot | OpenAI | Training | Yes |
 | OAI-SearchBot | OpenAI | Real-time search | Yes |
 | ClaudeBot | Anthropic | Training | Yes |
-| PerplexityBot | Perplexity.ai | Real-time search | Yes |
+| Claude-SearchBot | Anthropic | Search indexing | Yes |
+| Claude-User | Anthropic | User-triggered fetch | Yes |
+| PerplexityBot | Perplexity.ai | Real-time search | Perplexity recommends allowing it; Perplexity-User may ignore robots.txt |
+| Perplexity-User | Perplexity.ai | User-triggered fetch | No, for user-requested fetches |
 | Google-Extended | Google | AI Overviews training | Yes |
 | CCBot | Common Crawl | Training data | Yes |
-
-A few things worth noting about the growth picture. GPTBot jumped from the ninth most active crawler globally in May 2024 to third by May 2025  -  a sign of how quickly OpenAI has scaled its web presence. PerplexityBot recorded the highest growth rate of any crawler in that same period, with a 157,490% increase in raw requests, reflecting the speed at which Perplexity has expanded its real-time indexing. ClaudeBot, by contrast, fell 46% in requests over the same period. Training data collection and real-time search indexing follow very different operational rhythms, and that difference shows in the crawl volume trends.
 
 ---
 
@@ -69,7 +72,7 @@ AI crawlers  -  particularly search and retrieval crawlers  -  are looking for c
 - **Loaded in accessible HTML.** Most AI crawlers do not execute JavaScript. They read the HTML your server delivers. If critical content on your pages  -  product descriptions, business information, FAQs  -  is rendered only after JavaScript runs, there is a real chance AI crawlers are not reading it at all. PDFs are increasingly well-processed by major crawlers, but HTML text is still the baseline.
 - **Consistent about your business identity.** Crawlers building a picture of your business will read your name, address, phone number, and category from whatever is in your crawlable text. If those details are inconsistent across pages, or only present inside JavaScript-rendered components, the picture they assemble may be incomplete or contradictory.
 - **Accessible without authentication.** Content behind login walls, paywalls, or member portals is invisible to AI crawlers. If your most authoritative content is gated, it is not contributing to your AI visibility.
-- **Marked up with structured data.** Schema markup  -  particularly Organization, LocalBusiness, FAQ, and Product schemas  -  gives crawlers explicitly labeled information about your entity. They still read your prose, but schema gives them structured anchors they can trust.
+- **Marked up with structured data.** Schema markup, such as Organization, LocalBusiness, FAQ, and Product schemas, states your entity's basic facts in a standard format. Crawlers read the prose on your page, and schema is low-cost hygiene. Adding it has not been shown to change what AI systems cite.
 
 ---
 
@@ -79,7 +82,7 @@ This is a real decision with real tradeoffs, and there is no single right answer
 
 If you do not want your content used to train AI models, blocking GPTBot and ClaudeBot via `robots.txt` is reasonable. Both crawlers respect disallow rules. There are legitimate reasons a business  -  particularly one with proprietary or competitively sensitive content  -  might not want to contribute freely to model training. Making that choice is defensible.
 
-The more complicated question is whether to block search and retrieval crawlers like OAI-SearchBot and PerplexityBot. Blocking those crawlers reduces your chances of being cited in AI search results. Given Perplexity's 118:1 crawl-to-refer ratio and its rapid growth, blocking PerplexityBot in particular has a direct cost to potential AI referral traffic.
+The more complicated question is whether to block search and retrieval crawlers like OAI-SearchBot and PerplexityBot. Blocking those crawlers reduces your chances of being cited in AI search results. Given that PerplexityBot can send referral visits back, blocking it in particular has a real cost to potential AI referral traffic.
 
 For most businesses  -  especially those serving local or regional markets where appearing in an AI-powered answer about "the best [service] near [city]" has real commercial value  -  blanket blocking is probably not the right call. The tradeoff is worth thinking through explicitly rather than copying a robots.txt template and moving on.
 
@@ -106,15 +109,15 @@ Good AI crawlability is not a separate discipline from good technical SEO. It is
 **Entity and business data consistency**
 - Place your business name, address, phone, and category in crawlable HTML on relevant pages  -  not only inside image alt text or JavaScript
 - Ensure this information is consistent across all pages, Google Business Profile, directory listings, and third-party sources
-- Implement Organization or LocalBusiness schema markup to give crawlers a structured, authoritative record of your entity
+- Implement Organization or LocalBusiness schema markup to give crawlers a structured record of your entity's basic facts
 
 **Structured data**
-- Add FAQ schema to pages that answer common customer questions  -  AI search crawlers pay attention to Q&A formats
+- Add FAQ schema to pages that answer common customer questions. It should match the Q&A text already visible on the page.
 - Use Product, Service, or Review schema where appropriate
 - Validate your markup regularly with Google's Rich Results Test to catch errors
 
 **An `llms.txt` file**
-Some organizations are adding an `llms.txt` file to their site root  -  a plain-text document that explicitly tells AI models which content is intended to be read and how the organization wants to be understood. This is an emerging convention, not a widely standardized one. It is worth knowing about. For businesses with complex site architectures or multiple audience segments, it can serve as a helpful guide for AI systems navigating your content.
+Some organizations are adding an `llms.txt` file to their site root  -  a plain-text document that explicitly tells AI models which content is intended to be read and how the organization wants to be understood. This is an emerging convention, not a widely standardized one. It is worth knowing about. Ahrefs found that 97% of llms.txt files on domains with a valid file received no requests in May 2026, and AI retrieval bots made up about 1% of AI bot requests ([Ahrefs](https://ahrefs.com/blog/llmstxt-study/)). Treat it as low-cost hygiene. It has not been shown to earn citations.
 
 ---
 
@@ -126,7 +129,7 @@ There is a meaningful difference between a crawler visiting your site and an AI 
 
 **Referral traffic from AI sources** shows up in GA4. Look for traffic from referral sources including `perplexity.ai`, `chatgpt.com`, `claude.ai`, and `you.com` in your referral and source/medium reports. This is confirmed activity  -  real users who landed on your site after being pointed there by an AI system.
 
-The gap between high crawl volume and low referral traffic tells you something. It may mean AI systems are reading your content but not finding it citable. It may mean your schema or structure is not giving crawlers enough to work with. Or it may simply mean your topic area does not generate high-volume AI search queries yet. Either way, tracking both dimensions gives you more information than watching only one.
+The gap between high crawl volume and low referral traffic tells you something. It may mean AI systems are reading your content but not finding it citable. It may mean your page structure needs work. Or it may simply mean your topic area does not generate high-volume AI search queries yet. Either way, tracking both dimensions gives you more information than watching only one.
 
 ---
 

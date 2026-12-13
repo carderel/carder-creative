@@ -129,7 +129,7 @@ AI-powered discovery rewards:
 - **Accessible, well-structured pages** that AI crawlers and systems can parse without friction
 - **Clear, specific information** that answers real customer questions rather than optimized filler
 - **Trusted, authoritative sources**  -  organizations that cite you, reviews that verify you, publications that reference you
-- **Consistent business data**  -  NAP consistency, entity accuracy across directories and data sources, structured data markup
+- **Consistent business data:** NAP consistency and entity accuracy across directories and data sources. Structured data markup is low-cost hygiene that supports this.
 - **Content that answers real questions** at the right depth  -  not thin content, not padded content
 - **Citations and references**  -  being mentioned and linked by credible sources signals relevance to AI systems
 - **Reviews and reputation**  -  third-party validation matters to systems that synthesize public information

@@ -55,7 +55,7 @@ A Columbus HVAC company that lists three different phone numbers across its webs
 
 ## Why a Growing Market Like Columbus Raises the Stakes
 
-A fast-growing metro means more people asking AI systems for local recommendations because they have no existing relationships to fall back on, which raises both the opportunity and the competition for businesses that get the fundamentals right. The Columbus region added more than 21,000 residents in the year leading into 2025, reaching a metro population of 2,242,028, a growth rate that doubled the national rate, according to the [Columbus Region's own growth data](https://columbusregion.com/press-release/columbus-metro-growth-doubles-national-rate/). Since 2020, the metro has added more than 100,000 residents, one of only 21 U.S. metros to hit that mark over the same period.
+A fast-growing metro means more people asking AI systems for local recommendations because they have no existing relationships to fall back on, which raises both the opportunity and the competition for businesses that get the fundamentals right. The Columbus region added more than 21,000 residents in the year leading into 2025, reaching a metro population of 2,242,028, a growth rate that doubled the national rate, according to the [Columbus Region's own growth data](https://columbusregion.com/press-release/columbus-metro-growth-doubles-national-rate/). Since 2020, the metro has added more than 100,000 residents, one of 21 U.S. metros to reach that mark ([Columbus Region](https://columbusregion.com/press-release/columbus-metro-growth-doubles-national-rate/)).
 
 Every one of those new residents is, at some point, going to ask a search engine or an AI assistant who to call for a plumber, a pediatrician, or a moving company, without the benefit of a neighbor's recommendation. That is exactly the kind of query AI systems are built to answer, and it is exactly the kind of query where entity consistency and third-party corroboration decide who gets named.
 
@@ -72,7 +72,7 @@ That difference changes where you should put effort first:
 | Google Business Profile accuracy | Yes, heavily | Sometimes, if there is a storefront |
 | Review volume and recency | Yes, heavily | Yes, on product and seller level |
 | Service-area and neighborhood pages | Yes | Rarely applicable |
-| Product schema and specifications | Rarely applicable | Yes, heavily |
+| Product specifications on the page | No | Yes |
 | Local media or community mentions | Yes | Less critical |
 | Return policy and shipping clarity | Not applicable | Yes |
 

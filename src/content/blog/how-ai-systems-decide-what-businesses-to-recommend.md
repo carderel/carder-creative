@@ -62,9 +62,9 @@ This is where most businesses fall short, and it is the stage that has the most 
 
 AI systems do not just evaluate what you say about yourself. They evaluate how many independent, credible sources confirm what you say about yourself. That is corroboration, and it is the strongest signal in the recommendation chain.
 
-Ahrefs measured a Spearman correlation of 0.664 between branded web mentions in authoritative publications and AI Overview visibility. That is the strongest correlation of any signal they measured  -  stronger than traditional domain authority metrics, stronger than raw link counts, stronger than on-page optimization scores. The number of credible third parties talking about your business, independently and specifically, is the clearest predictor of whether AI systems include you in their answers.
+In Ahrefs' 2025 study of 75,000 brands, branded web mentions had the strongest Spearman correlation with AI Overview visibility, at 0.664 ([Ahrefs](https://ahrefs.com/blog/ai-overview-brand-correlation/)). Backlink and domain metrics showed weaker correlations. Ahrefs notes that correlation does not establish cause, so treat this as a signal to track.
 
-Reviews are a direct expression of this same principle. A Morningstar study on AI search behavior found that businesses with active review profiles are cited in 75.3% of AI-generated answers, compared to just 1% for businesses with no active profile. Review platforms appeared in 41% of ChatGPT recommendation responses when users asked for business recommendations. Platforms like Google, Yelp, Trustpilot, G2, Capterra, and relevant industry-specific directories are not just reputation tools. They are trust signals AI systems are actively reading.
+Reviews are a direct expression of this same principle. Businesses with active review profiles tend to earn more citations in AI-generated answers than businesses with no review presence. Platforms like Google, Yelp, Trustpilot, G2, Capterra, and relevant industry-specific directories are reputation tools and trust signals that AI systems read.
 
 The reason reviews carry this much weight is the same reason third-party publication mentions do: they are external validation. Your website can say you are excellent. A hundred independent customers saying you are excellent  -  and a system that can verify those reviews exist on credible platforms  -  is a different class of signal.
 
@@ -80,13 +80,13 @@ This is worth sitting with: multiple independent sources confirming the same thi
 
 A business that AI systems can find, understand, and trust still needs to clear one more threshold: the system needs enough specific, verifiable information to recommend you confidently for the particular question being asked.
 
-This is where content depth and topical authority pay off. Research on citation rates in AI systems shows that sites with deep topical expertise in a narrow area perform 3.6 times better than generalist sites. Covering everything at surface level is consistently outperformed by covering a specific topic thoroughly and specifically.
+This is where content depth and topical authority pay off. Sites with deep topical expertise in a narrow area tend to earn more AI citations than generalist sites. Covering everything at surface level is consistently outperformed by covering a specific topic thoroughly and specifically.
 
 For a local service business, that might mean dedicated pages for each service category, each service area, and each customer question  -  not a single "Services" page with three sentences per offering. For a professional services firm, it might mean detailed content around a specific industry specialty rather than a broad "we serve all businesses" positioning.
 
-Structure matters as much as depth. Sites that use clear headers, definition lists, comparison tables, and FAQ sections receive 2.3 times more citations in AI-generated answers than sites with the same content presented in less structured formats. AI systems are synthesizing information from many sources simultaneously. Content that is easy to parse, extract, and verify has a measurable advantage over content that requires interpretation.
+Structure matters as much as depth. Clear headers, definition lists, comparison tables, and FAQ sections make content easier for AI systems to extract and verify. AI systems are synthesizing information from many sources simultaneously. Content that is easy to parse, extract, and verify has an advantage over content that requires interpretation.
 
-FAQ sections on service pages are not optional extras. Comparison tables, clearly labeled sections, and direct answers to the specific questions your customers ask  -  these formats directly improve how often AI systems can extract and reference your content.
+FAQ sections on service pages are not optional extras. Comparison tables, labeled sections, and direct answers to the questions your customers ask help AI systems extract and reference your content.
 
 ---
 
@@ -96,7 +96,7 @@ There is an important difference between being cited by an AI system and being r
 
 Being cited means your content appeared as a source the AI system drew on when generating an answer. Being recommended means your business was mentioned as an option a user should consider. These are related but distinct outcomes.
 
-Fewer than one in five brands achieve both: frequent citation as a source and consistent recommendation to potential buyers. A business can be cited regularly without ever being named to a customer looking for a vendor. A business can be mentioned without its website being drawn on as a source. The path to both requires building toward both  -  content and authority-building that makes you a credible source, and external presence and reviews that make you a named recommendation.
+Few brands achieve both: frequent citation as a source and consistent recommendation to potential buyers. A business can be cited regularly without ever being named to a customer looking for a vendor. A business can be mentioned without its website being drawn on as a source. The path to both requires building toward both  -  content and authority-building that makes you a credible source, and external presence and reviews that make you a named recommendation.
 
 Neither outcome is guaranteed by any single tactic. Both require the underlying work to be done across multiple surfaces over time.
 
@@ -112,10 +112,11 @@ The gap between low AI visibility and strong AI visibility is usually not myster
 | Few or no recent reviews | Active review presence on Google, Yelp, and relevant industry directories |
 | Thin service pages with no FAQs | Deep content with FAQs, comparison tables, and structured answers |
 | No mentions in third-party publications | Cited in local media, industry directories, and partner sites |
-| Missing or broken schema markup | Organization and LocalBusiness schema implemented correctly |
-| No structured data | Product, service, and review schema active where applicable |
+| Missing or broken schema markup | Organization and LocalBusiness schema valid (low-cost hygiene) |
 
 Business B has not found a secret AI optimization trick. It has done the work that has always differentiated visible businesses from invisible ones  -  and that work is now paying off in AI-powered discovery as directly as it does in traditional search.
+
+A recent example is the [Steel Box Direct case study](/case-studies/steel-box-direct/), which tracks one site's changes and the owner's own Gemini test, including the limits of that test.
 
 ---
 
@@ -131,7 +132,7 @@ If you are looking at your AI search visibility and want to improve it, the foll
 
 - **Get mentioned in third-party publications.** Local media, industry associations, partner sites, guest posts on authoritative domains. These branded mentions in credible publications are the strongest measured predictor of AI Overview visibility. Building them takes time. Start now.
 
-- **Implement Organization and LocalBusiness schema on your website.** If you have not done this, you are leaving a clear trust signal on the table. Add service schema and review schema where applicable.
+- **Implement Organization and LocalBusiness schema on your website.** It states your name, address, and services in a standard format. It is cheap to add, but schema alone has not been shown to make AI systems recommend a business. Add service schema and review schema where applicable.
 
 - **Add FAQ sections to your key service pages.** Structure answers clearly. Use headers. Make content easy to extract.
 
