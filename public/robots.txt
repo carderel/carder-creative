@@ -16,7 +16,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Google-Extended
@@ -30,4 +39,4 @@ Sitemap: https://cardercreative.com/sitemap.xml
 # RSS feed (not a sitemap, listed for discovery)
 # Feed: https://cardercreative.com/feed.xml
 # Pricing (machine-readable): https://cardercreative.com/pricing.md
-LLMS: https://cardercreative.com/llms.txt
+# LLMs.txt: https://cardercreative.com/llms.txt
