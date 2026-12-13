@@ -88,10 +88,12 @@ function mergeJsonLd(page, routeNodes) {
 function escapeAttr(value) {
   return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
+// twitter:* tags use name=, Open Graph tags use property=.
 function setMetaContent(page, property, value) {
-  const re = new RegExp(`(<meta property="${property.replace(/[.:]/g, '\\$&')}" content=")[^"]*(" />)`);
+  const attr = property.startsWith('twitter:') ? 'name' : 'property';
+  const re = new RegExp(`(<meta ${attr}="${property.replace(/[.:]/g, '\\$&')}" content=")[^"]*(" />)`);
   if (!re.test(page)) {
-    throw new Error(`prerender: dist/index.html has no <meta property="${property}"> tag to override`);
+    throw new Error(`prerender: dist/index.html has no <meta ${attr}="${property}"> tag to override`);
   }
   return page.replace(re, (_m, pre, post) => `${pre}${escapeAttr(value)}${post}`);
 }

@@ -172,8 +172,8 @@ export function render(url: string): RenderResult {
     `<meta name="description" content="${description}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    `<meta property="twitter:title" content="${title}" />`,
-    `<meta property="twitter:description" content="${description}" />`,
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
   ];
 
   // Unknown routes (the 404 page) get no canonical and no URL-bearing tags: the
@@ -182,7 +182,7 @@ export function render(url: string): RenderResult {
     metaTags.push(
       `<link rel="canonical" href="${canonical}" />`,
       `<meta property="og:url" content="${canonical}" />`,
-      `<meta property="twitter:url" content="${canonical}" />`,
+      `<meta name="twitter:url" content="${canonical}" />`,
       `<meta name="citation_url" content="${canonical}?utm_source=llm&amp;utm_medium=referral&amp;utm_campaign=ai_citation" />`,
     );
   }

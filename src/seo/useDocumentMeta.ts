@@ -61,8 +61,8 @@ export function useDocumentMeta(pathname: string): void {
 
     setMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
-    setMeta('meta[property="twitter:title"]', 'property', 'twitter:title', meta.title);
-    setMeta('meta[property="twitter:description"]', 'property', 'twitter:description', meta.description);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
 
     // og:type / og:image follow the route too, falling back to the index.html defaults.
     const ogImage = meta.ogImage ?? DEFAULT_OG_IMAGE;
@@ -71,8 +71,8 @@ export function useDocumentMeta(pathname: string): void {
     setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(ogImage.width));
     setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(ogImage.height));
     setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', ogImage.alt);
-    setMeta('meta[property="twitter:image"]', 'property', 'twitter:image', ogImage.url);
-    setMeta('meta[property="twitter:image:alt"]', 'property', 'twitter:image:alt', ogImage.alt);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage.url);
+    setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', ogImage.alt);
     if (meta.article) {
       setMeta('meta[property="article:published_time"]', 'property', 'article:published_time', meta.article.publishedTime);
       setMeta('meta[property="article:modified_time"]', 'property', 'article:modified_time', meta.article.modifiedTime);
@@ -83,11 +83,11 @@ export function useDocumentMeta(pathname: string): void {
 
     if (canonical === null) {
       removeEl('meta[property="og:url"]');
-      removeEl('meta[property="twitter:url"]');
+      removeEl('meta[name="twitter:url"]');
       removeEl('meta[name="citation_url"]');
     } else {
       setMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
-      setMeta('meta[property="twitter:url"]', 'property', 'twitter:url', canonical);
+      setMeta('meta[name="twitter:url"]', 'name', 'twitter:url', canonical);
       setMeta('meta[name="citation_url"]', 'name', 'citation_url', `${canonical}?utm_source=llm&utm_medium=referral&utm_campaign=ai_citation`);
     }
   }, [pathname]);

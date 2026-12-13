@@ -10,7 +10,7 @@ export const BUSINESS_GRAPH: object[] = [
     name: 'Carder Creative',
     url: 'https://cardercreative.com/',
     logo: { '@type': 'ImageObject', url: 'https://cardercreative.com/logo.png', width: 400, height: 400 },
-    sameAs: ['https://www.linkedin.com/company/carder-creative/', 'https://github.com/carderel/carder-creative'],
+    sameAs: ['https://www.linkedin.com/company/carder-creative/'],
   },
   {
     '@type': 'LocalBusiness',
@@ -35,6 +35,13 @@ export const BUSINESS_GRAPH: object[] = [
 
 export function schemaForPath(pathname: string): object {
   const meta = metaForPath(pathname);
-  const perRoute = meta.jsonLd ? (Array.isArray(meta.jsonLd) ? meta.jsonLd : [meta.jsonLd]) : [];
+  const rawNodes = meta.jsonLd ? (Array.isArray(meta.jsonLd) ? meta.jsonLd : [meta.jsonLd]) : [];
+  // Same as entry-server.tsx: the @graph wrapper supplies @context, so per-node
+  // @context is dropped (it is not valid inside @graph items).
+  const perRoute = rawNodes.map((node) => {
+    const copy = { ...(node as Record<string, unknown>) };
+    delete copy['@context'];
+    return copy;
+  });
   return { '@context': 'https://schema.org', '@graph': [...BUSINESS_GRAPH, ...perRoute] };
 }
