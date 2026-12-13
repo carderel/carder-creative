@@ -75,8 +75,17 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed, intent, tier }) 
       return;
     }
 
-    setStatus('submitting');
     const formData = new FormData(form);
+    // Honeypot: people and assistants that follow the "Leave this field empty"
+    // label never fill it. If it has a value, show the normal success state
+    // without sending or tracking a lead, so the bot gets no signal.
+    const honeypot = String(formData.get('hp_field') ?? '');
+    if (honeypot) {
+      setStatus('success');
+      return;
+    }
+
+    setStatus('submitting');
     const needSlug = String(formData.get('need') ?? '');
     const needSelected = needLabel(needSlug);
     const need = needSelected ?? 'Not specified';
@@ -99,6 +108,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed, intent, tier }) 
       ...(isIntroCall ? { request: INTRO_CALL_LABEL } : {}),
       ...(tier ? { tier } : {}),
       _subject: `New inquiry: ${subjectTopic}`,
+      // Formspree drops any submission where `_gotcha` is not empty.
+      _gotcha: honeypot,
     };
 
     try {
@@ -164,6 +175,13 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed, intent, tier }) 
     >
       <div aria-hidden="true" className="absolute top-0 right-0 p-4 font-mono text-[8px] text-white/10 uppercase tracking-widest pointer-events-none">
         Secure_Connection_v4.5
+      </div>
+
+      {/* Spam trap (honeypot). Off-screen for people and hidden from assistive
+          tech; the plain label tells any agent reading the DOM to skip it. */}
+      <div aria-hidden="true" data-spam-trap="true" className="spam-trap absolute -left-[9999px] w-px h-px overflow-hidden">
+        <label htmlFor={id('hp')}>Leave this field empty</label>
+        <input type="text" id={id('hp')} name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
       <div className="space-y-7">
