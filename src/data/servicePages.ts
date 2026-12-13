@@ -148,6 +148,10 @@ export function serviceJsonLd(data: ServicePageData): object[] {
   ];
 }
 
+/** Case-study proof line shared by the SEO and PPC pages (same sentence on both). */
+const STEEL_BOX_CASE_STUDY_LINE =
+  'See the [Steel Box Direct case study](/case-studies/steel-box-direct/): a new site that reached 114 Google clicks in October 2026 with $0 on ads.';
+
 export const SEO_SERVICE: ServicePageData = {
   slug: '/seo-services',
   title: 'SEO Company in Columbus, Ohio: Get Found on Google | Carder Creative',
@@ -189,8 +193,7 @@ export const SEO_SERVICE: ServicePageData = {
   aiConnectionHeading: 'SEO IS THE FOUNDATION AI DISCOVERY IS BUILT ON',
   aiConnectionBody:
     'AI visibility is not a replacement for SEO. It is strong SEO viewed through a different lens. The same fundamentals - accessible pages, clear information, trusted sources, consistent business data, and structured content - are exactly what [help AI systems find, understand, verify, and recommend your business](/blog/how-ai-systems-decide-what-businesses-to-recommend/). Investing in SEO strengthens both channels at once.',
-  caseStudyLine:
-    'See the [Steel Box Direct case study](/case-studies/steel-box-direct/): a new site that reached 114 Google clicks in October 2026 with $0 on ads.',
+  caseStudyLine: STEEL_BOX_CASE_STUDY_LINE,
   faq: [
     { q: 'What does an SEO engagement include?', a: 'A typical engagement starts with a technical and on-page audit, then moves through local SEO, metadata and schema, internal linking, and content structure improvements - prioritized by impact. We can work as a one-time audit or as ongoing monthly support.' },
     { q: 'How is SEO different from AI visibility?', a: 'SEO optimizes how search engines rank your pages. AI visibility is about how AI systems like ChatGPT, Gemini, and Claude find, understand, and recommend your business. They share the same foundations, which is why we treat AI visibility as strong SEO viewed through a different lens.' },
@@ -241,6 +244,7 @@ export const PPC_SERVICE: ServicePageData = {
   aiConnectionHeading: 'PAID DEMAND BUYS TIME WHILE ORGANIC & AI VISIBILITY COMPOUND',
   aiConnectionBody:
     'PPC and SEO are not either/or. Paid search captures high-intent demand immediately, while SEO and [AI visibility](/blog/generative-engine-optimization-what-geo-means/) build durable, compounding presence over time. The query data from your ads reveals exactly what your customers search for - intelligence we feed straight into your organic content and AI-visibility work.',
+  caseStudyLine: STEEL_BOX_CASE_STUDY_LINE,
   faq: [
     { q: 'Are you a PPC agency or a PPC management company?', a: 'Both descriptions fit, with one caveat worth stating plainly. Carder Creative is an independent PPC agency serving Columbus and Central Ohio, and the person who audits your account is the person who runs it. There is no account-manager layer between you and the work, and no junior buyer learning on your budget. If you are comparing Ohio PPC companies, that is the difference worth asking every one of them about.' },
     { q: 'What platforms do you manage?', a: 'We focus on Google Ads (Search, and Performance Max where it fits). We can advise on Microsoft Ads and paid social, and scope those in when they match your goals.' },

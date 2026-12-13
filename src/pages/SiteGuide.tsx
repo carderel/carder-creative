@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const SiteGuide = () => {
   return (
     <main className="pt-20">
@@ -19,19 +21,19 @@ const SiteGuide = () => {
               <h2 className="text-neon-cyan font-mono text-xs font-black uppercase tracking-[0.4em] mb-8">// DIRECTORY</h2>
               <ul className="space-y-6 text-sm font-bold uppercase tracking-widest">
                 <li>
-                  <a href="/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
+                  <Link to="/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
                     <span className="text-neon-cyan/50 mr-4">01</span> Homepage
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/blog/ai-visibility-audit-checklist/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
+                  <Link to="/blog/ai-visibility-audit-checklist/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
                     <span className="text-neon-cyan/50 mr-4">02</span> AI Visibility Audit Checklist
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/blog/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
+                  <Link to="/blog/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
                     <span className="text-neon-cyan/50 mr-4">03</span> Blog
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="/ai-visibility-services/#methodology-section" className="text-white hover:text-neon-cyan transition-colors flex items-center">
@@ -42,6 +44,11 @@ const SiteGuide = () => {
                   <a href="/ai-visibility-services/#pricing-section" className="text-white hover:text-neon-cyan transition-colors flex items-center">
                     <span className="text-neon-cyan/50 mr-4">05</span> Service Tiers
                   </a>
+                </li>
+                <li>
+                  <Link to="/case-studies/" className="text-white hover:text-neon-cyan transition-colors flex items-center">
+                    <span className="text-neon-cyan/50 mr-4">06</span> Case Studies
+                  </Link>
                 </li>
               </ul>
             </div>

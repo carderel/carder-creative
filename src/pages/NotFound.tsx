@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { sortedBlogPosts } from '../data/blogPosts';
+import { CASE_STUDIES_TITLE, caseStudyPath, sortedCaseStudies } from '../data/caseStudies';
 
 // The 404 page, laid out like a mall directory: a "you are here" marker, then
 // every section of the site grouped into zones. Prerendered to dist/404.html and
@@ -28,8 +29,8 @@ interface Zone {
   stops: Stop[];
 }
 
-// Built at module load from the post registry, so a new post shows up here with
-// no edit to this file.
+// Built at module load from the post and case-study registries, so a new post or
+// case study shows up here with no edit to this file.
 const ZONES: Zone[] = [
   {
     code: 'A',
@@ -56,6 +57,16 @@ const ZONES: Zone[] = [
         children: sortedBlogPosts().map((post) => ({
           label: post.title,
           href: `/blog/${post.slug}/`,
+          kind: 'route' as const,
+        })),
+      },
+      {
+        label: CASE_STUDIES_TITLE,
+        href: '/case-studies/',
+        kind: 'route',
+        children: sortedCaseStudies().map((cs) => ({
+          label: cs.title,
+          href: `${caseStudyPath(cs)}/`,
           kind: 'route' as const,
         })),
       },

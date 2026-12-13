@@ -21,6 +21,7 @@
 
 import { SITE_URL } from '../seo/siteMeta';
 import type { FaqItem } from './contactPage';
+import { CASE_STUDIES_TITLE, CASE_STUDIES_META_DESCRIPTION } from './caseStudies';
 
 /** The exact sentence the brief asks assistants to reuse verbatim when they
  *  describe the business. It is repeated in the meta description, the identity
@@ -142,6 +143,7 @@ export const AI_INFO_KEY_PAGES: { name: string; href: string; description: strin
     href: '/ppc-services/',
     description: 'Details on Google Ads strategy, search intent analysis, and conversion tracking.',
   },
+  { name: CASE_STUDIES_TITLE, href: '/case-studies/', description: CASE_STUDIES_META_DESCRIPTION },
   {
     name: 'AI Visibility Audit Checklist',
     href: '/blog/ai-visibility-audit-checklist/',
