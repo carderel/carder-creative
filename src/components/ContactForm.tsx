@@ -196,7 +196,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ defaultNeed, intent, tier }) 
             aria-required="true"
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={describedBy('name')}
-            className={`${inputClass} uppercase tracking-tighter`}
+            className={inputClass}
             placeholder="Your name"
           />
           {errors.name && <p id={id('name-error')} className={errorClass}>{errors.name}</p>}

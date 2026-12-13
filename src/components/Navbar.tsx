@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { contactHref } from '../data/inquiry';
+import { CONTACT_CHANNELS } from '../data/contactPage';
 
 interface NavbarProps {
   onOpenDiagnostic: () => void;
@@ -170,6 +171,10 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenDiagnostic }) => {
               Get Help With a Project
             </Link>
           </div>
+          <p className="mt-6 text-slate-400 text-sm font-medium">
+            Prefer to call?{' '}
+            <a href={CONTACT_CHANNELS.phoneHref} onClick={onMobileLinkClick} className="text-white font-bold hover:text-neon-cyan transition-colors">{CONTACT_CHANNELS.phone}</a>
+          </p>
         </div>
       </div>
     </nav>

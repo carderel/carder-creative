@@ -5,6 +5,7 @@ import SearchStack from '../components/SearchStack';
 import ContactForm from '../components/ContactForm';
 import ProjectHelp from '../components/ProjectHelp';
 import type { NeedSlug } from '../data/inquiry';
+import { CONTACT_CHANNELS } from '../data/contactPage';
 
 interface HomeProps {
   onOpenDiagnostic: () => void;
@@ -104,8 +105,12 @@ const Home: React.FC<HomeProps> = ({ onOpenDiagnostic, onOpenChecklist, onOpenCo
                 GET HELP WITH <br />
                 <span className="text-transparent bg-clip-text vapor-gradient">A PROJECT</span>
               </h2>
-              <p className="mt-6 text-xl text-slate-400 leading-relaxed font-medium mb-12">
+              <p className="mt-6 text-xl text-slate-400 leading-relaxed font-medium mb-8">
                 Describe the problem and pick a category. You get a reply within 24 hours and a quote before any paid work starts. For bigger questions, ask for a free 30-minute intro call.
+              </p>
+              <p className="text-slate-400 text-sm font-medium mb-12">
+                Prefer to call?{' '}
+                <a href={CONTACT_CHANNELS.phoneHref} className="text-white font-bold hover:text-neon-cyan transition-colors">{CONTACT_CHANNELS.phone}</a>
               </p>
               <div className="p-10 bg-white/5 border border-white/10 group">
                 <h4 className="text-white font-black text-xs uppercase tracking-[0.3em] mb-4 group-hover:text-neon-cyan transition-colors">// DOWNLOAD CHECKLIST</h4>
