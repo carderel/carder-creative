@@ -3,7 +3,7 @@
 // registry: the page component and the JSON-LD read from the same source, which
 // is what stops the visible FAQ and the FAQPage schema from drifting apart.
 
-import { SITE_URL } from '../seo/siteMeta';
+const SITE_URL = 'https://cardercreative.com'; // hardcoded to avoid a circular import with siteMeta.ts (Navbar and Home import this file first)
 
 export interface FaqItem {
   q: string;
