@@ -152,7 +152,7 @@ export const SEO_SERVICE: ServicePageData = {
   slug: '/seo-services',
   title: 'SEO Company in Columbus, Ohio: Get Found on Google | Carder Creative',
   metaDescription:
-    'Not showing up on Google or Google Maps? We find the cause and fix it. One-time audits or monthly help.',
+    'Not showing up on Google or Google Maps in Columbus? We find the cause and fix it. One-time audits or monthly help. Book a free intro call.',
   eyebrow: '// SEO SERVICES',
   h1: 'Columbus SEO: Get Your Business Found on Google',
   heroLede:
@@ -220,11 +220,11 @@ export const PPC_SERVICE: ServicePageData = {
   slug: '/ppc-services',
   title: 'PPC & Google Ads Help in Columbus, Ohio | Carder Creative',
   metaDescription:
-    'Paying for Google Ads but not getting calls? We find the wasted spend and fix your campaigns.',
+    'Paying for Google Ads in Columbus but not getting calls? We find the wasted spend and fix your campaigns. Book a free intro call.',
   eyebrow: '// PPC SERVICES',
   h1: 'PPC & Google Ads Help for Columbus Businesses',
   heroLede:
-    'Carder Creative is an independent PPC agency in Columbus, Ohio. Capture high-intent demand right now while your organic search and AI visibility mature. We build, manage, and measure Google Ads campaigns that turn searches into customers - and feed what we learn back into your SEO.',
+    'Carder Creative is an independent Columbus PPC agency. Capture high-intent demand right now while your organic search and AI visibility mature. We build, manage, and measure Google Ads campaigns that turn searches into customers - and feed what we learn back into your SEO.',
   serviceType: 'Pay-per-click advertising management',
   included: [
     { title: 'Google Ads Strategy & Management', description: 'Campaign structure, keyword selection, bidding, and ongoing optimization built around your margins and goals.' },
