@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   
@@ -32,14 +34,14 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-black text-xs uppercase tracking-[0.3em] mb-8">// NAV MAP</h3>
             <ul className="space-y-4 text-[10px] font-black uppercase tracking-widest">
-              <li><a href="/ai-visibility-services/" className="hover:text-neon-cyan transition-colors">AI Visibility</a></li>
-              <li><a href="/seo-services/" className="hover:text-neon-cyan transition-colors">SEO Services</a></li>
-              <li><a href="/ppc-services/" className="hover:text-neon-cyan transition-colors">PPC Services</a></li>
-              <li><a href="/blog/" className="hover:text-neon-cyan transition-colors">Blog</a></li>
-              <li><a href="/case-studies/" className="hover:text-neon-cyan transition-colors">Case Studies</a></li>
-              <li><a href="/site-guide/" className="text-neon-cyan hover:text-white transition-colors">AI Site Guide</a></li>
+              <li><Link to="/ai-visibility-services/" className="hover:text-neon-cyan transition-colors">AI Visibility</Link></li>
+              <li><Link to="/seo-services/" className="hover:text-neon-cyan transition-colors">SEO Services</Link></li>
+              <li><Link to="/ppc-services/" className="hover:text-neon-cyan transition-colors">PPC Services</Link></li>
+              <li><Link to="/blog/" className="hover:text-neon-cyan transition-colors">Blog</Link></li>
+              <li><Link to="/case-studies/" className="hover:text-neon-cyan transition-colors">Case Studies</Link></li>
+              <li><Link to="/site-guide/" className="text-neon-cyan hover:text-white transition-colors">AI Site Guide</Link></li>
               <li><a href="/#about-section" className="hover:text-neon-cyan transition-colors">About</a></li>
-              <li><a href="/contact/" className="hover:text-neon-cyan transition-colors">Contact</a></li>
+              <li><Link to="/contact/" className="hover:text-neon-cyan transition-colors">Contact</Link></li>
             </ul>
           </div>
           <div>
@@ -48,7 +50,7 @@ const Footer = () => {
               <li>COLUMBUS OH USA</li>
               <li><a href="mailto:aivisibility@cardercreative.com" className="text-neon-cyan hover:text-white transition-colors break-all">AIVISIBILITY@CARDERCREATIVE.COM</a></li>
               <li><a href="tel:+16148095565" className="text-neon-cyan hover:text-white transition-colors">614-809-5565</a></li>
-              <li><a href="/ai-info/" className="text-neon-cyan hover:text-white transition-colors">Information for AI assistants</a></li>
+              <li><Link to="/ai-info/" className="text-neon-cyan hover:text-white transition-colors">Information for AI assistants</Link></li>
               <li><a href="/llms.txt" target="_blank" className="hover:text-neon-cyan transition-colors">LLMS.TXT</a></li>
               <li><a href="/sitemap.xml" target="_blank" className="hover:text-neon-cyan transition-colors">SITEMAP.XML</a></li>
             </ul>

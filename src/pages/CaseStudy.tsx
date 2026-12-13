@@ -117,12 +117,12 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ onOpenDiagnostic }) => {
             >
               Book a free intro call
             </button>
-            <a
-              href="/ai-visibility-services/"
+            <Link
+              to="/ai-visibility-services/"
               className="inline-block px-8 py-4 bg-transparent text-white font-black uppercase text-[10px] tracking-[0.3em] border border-white/20 hover:bg-white hover:text-dark-bg transition-all text-center"
             >
               Explore AI Visibility Services
-            </a>
+            </Link>
             <Link to={`${CASE_STUDIES_PATH}/`} className="text-neon-cyan font-black text-xs uppercase tracking-[0.4em] hover:text-white transition-colors">
               All Case Studies
             </Link>

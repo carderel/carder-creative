@@ -5,6 +5,7 @@
 // client hydration always produce identical markup.
 
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 
 // Strips the leading `---\n...\n---` frontmatter block, returning the body.
 export function stripFrontmatter(raw: string): string {
@@ -41,15 +42,23 @@ export function renderInline(text: string, keyPrefix: string): ReactNode[] {
     } else {
       const href = m[4];
       const external = /^https?:/.test(href);
+      // Site routes (/path/, no #hash, no file extension) navigate client-side.
+      const route = /^\/(?!\/)[^#.]*$/.test(href);
       out.push(
-        <a
-          key={key}
-          href={href}
-          className={LINK_CLASS}
-          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {renderInline(m[3], key)}
-        </a>
+        route ? (
+          <Link key={key} to={href} className={LINK_CLASS}>
+            {renderInline(m[3], key)}
+          </Link>
+        ) : (
+          <a
+            key={key}
+            href={href}
+            className={LINK_CLASS}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {renderInline(m[3], key)}
+          </a>
+        )
       );
     }
     last = m.index + m[0].length;
