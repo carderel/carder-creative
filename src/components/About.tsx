@@ -15,14 +15,14 @@ const About = () => {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="p-8 bg-white/5 border-l-2 border-neon-cyan">
-                <h4 className="text-white font-black uppercase tracking-widest text-xs mb-3">Honest Measurement</h4>
+                <h3 className="text-white font-black uppercase tracking-widest text-xs mb-3">Honest Measurement</h3>
                 <p className="text-slate-500 text-[11px] font-bold leading-relaxed uppercase">
                   We distinguish between confirmed and probable signals. We report what we can observe and verify.
                 </p>
               </div>
               
               <div className="p-8 bg-white/5 border-l-2 border-neon-purple">
-                <h4 className="text-white font-black uppercase tracking-widest text-xs mb-3">Columbus Focus</h4>
+                <h3 className="text-white font-black uppercase tracking-widest text-xs mb-3">Columbus Focus</h3>
                 <p className="text-slate-500 text-[11px] font-bold leading-relaxed uppercase">
                   Strategies for the industries that drive Ohio: Insurance, Healthcare, and Professional Services.
                 </p>

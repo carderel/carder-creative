@@ -1,26 +1,83 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Accessible name for the dialog (mirrors its visible heading). */
+  label: string;
   children: React.ReactNode;
 }
 
-const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const Modal: React.FC<ModalProps> = ({ isOpen, onClose, label, children }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Latest onClose without re-running the open effect (parents pass a new
+  // function every render, which would otherwise re-steal focus while typing).
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
+    onCloseRef.current = onClose;
   }, [onClose]);
+
+  // While open: move focus into the dialog, trap Tab inside it, close on
+  // Escape, lock body scroll; on close, return focus to the opener.
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement,
+      );
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!dialogRef.current.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      opener?.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      tabIndex={-1}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 outline-none"
+    >
       {/* Backdrop */}
-      <div 
+      <div
+        aria-hidden="true"
         className="absolute inset-0 bg-dark-bg/90 backdrop-blur-md cursor-crosshair"
         onClick={onClose}
       >
@@ -29,12 +86,13 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
       
       {/* Modal Content Container */}
       <div className="relative w-full max-w-xl max-h-full flex flex-col animate-in fade-in zoom-in-95 duration-300">
-        <button 
+        <button
+          type="button"
           onClick={onClose}
           className="absolute -top-10 right-0 text-slate-500 hover:text-white font-mono text-[10px] font-black uppercase tracking-widest flex items-center transition-colors z-[110]"
         >
           [Close]
-          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>

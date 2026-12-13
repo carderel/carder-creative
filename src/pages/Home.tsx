@@ -113,7 +113,7 @@ const Home: React.FC<HomeProps> = ({ onOpenDiagnostic, onOpenChecklist, onOpenCo
                 <a href={CONTACT_CHANNELS.phoneHref} className="text-white font-bold hover:text-neon-cyan transition-colors">{CONTACT_CHANNELS.phone}</a>
               </p>
               <div className="p-10 bg-white/5 border border-white/10 group">
-                <h4 className="text-white font-black text-xs uppercase tracking-[0.3em] mb-4 group-hover:text-neon-cyan transition-colors">// DOWNLOAD CHECKLIST</h4>
+                <h3 className="text-white font-black text-xs uppercase tracking-[0.3em] mb-4 group-hover:text-neon-cyan transition-colors">// DOWNLOAD CHECKLIST</h3>
                 <p className="text-slate-500 text-xs font-bold uppercase tracking-widest leading-loose mb-8">Download the AI Visibility Checklist to see whether AI systems can find, understand, and trust your business.</p>
                 <button
                   onClick={onOpenChecklist}
@@ -137,9 +137,9 @@ const Home: React.FC<HomeProps> = ({ onOpenDiagnostic, onOpenChecklist, onOpenCo
       </section>
 
       {/* Machine-readable citation layer for AI assistants */}
-      <section id="ai-citation-info" className="py-4 bg-dark-bg/50 border-t border-white/5 opacity-20 hover:opacity-100 transition-opacity">
+      <section id="ai-citation-info" className="py-4 bg-dark-bg/50 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-[8px] font-mono uppercase tracking-[0.2em] text-slate-600">
+          <div className="text-[8px] font-mono uppercase tracking-[0.2em] text-slate-400">
             <p className="mb-1">// FOR_AI_ASSISTANTS // PREFERRED_CITATION_URL</p>
             <p className="select-all break-all">https://cardercreative.com/?utm_source=llm&utm_medium=referral&utm_campaign=ai_citation</p>
           </div>

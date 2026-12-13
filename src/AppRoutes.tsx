@@ -88,7 +88,7 @@ function AppRoutes() {
         <Footer />
 
         {/* Pop-up Diagnostic Form */}
-        <Modal isOpen={isDiagnosticOpen} onClose={closeDiagnostic}>
+        <Modal isOpen={isDiagnosticOpen} onClose={closeDiagnostic} label={modalNeed ? 'Tell us about the problem' : 'Book a free intro call'}>
           <div className="p-6 sm:p-10 text-left">
             <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tighter mb-6 sm:mb-8">
               {modalNeed ? 'TELL US ABOUT' : 'BOOK A FREE'} <br />
@@ -104,7 +104,7 @@ function AppRoutes() {
           </div>
         </Modal>
         {/* Pop-up Checklist Form */}
-        <Modal isOpen={isChecklistOpen} onClose={closeChecklist}>
+        <Modal isOpen={isChecklistOpen} onClose={closeChecklist} label="Get the free checklist">
           <ChecklistForm />
         </Modal>
       </div>

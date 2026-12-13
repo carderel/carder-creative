@@ -25,7 +25,7 @@ const Pricing: React.FC<PricingProps> = ({ onOpenTier }) => {
             return (
             <div
               key={tier.name}
-              className={`flex flex-col p-8 xl:p-10 transition-all duration-300 ${
+              className={`flex flex-col p-8 transition-all duration-300 ${
                 tier.highlighted
                 ? 'bg-white text-dark-bg ring-4 ring-neon-cyan z-10 -my-4 md:my-0 xl:-mx-2'
                 : 'bg-transparent text-slate-400 hover:bg-white/5 border-x border-white/5'
@@ -35,11 +35,11 @@ const Pricing: React.FC<PricingProps> = ({ onOpenTier }) => {
                 <h3 className={`font-mono text-xs font-black uppercase tracking-widest mb-6 ${tier.highlighted ? 'text-dark-bg' : 'text-neon-cyan'}`}>
                   {tier.name}
                 </h3>
-                <div className="flex items-baseline gap-2">
+                <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className={`text-5xl font-black ${tier.highlighted ? 'text-dark-bg' : 'text-white'}`}>
                     {tier.price}
                   </span>
-                  <span className="text-xs font-bold uppercase opacity-50">/ {isMonthly ? 'Month' : 'Project'}</span>
+                  <span className="text-xs font-bold uppercase opacity-50 whitespace-nowrap">/ {isMonthly ? 'Month' : 'Project'}</span>
                 </div>
                 <p className="mt-4 text-[10px] font-black uppercase tracking-widest opacity-60">
                   {isMonthly ? 'Ongoing, billed monthly' : `Timeline: ${tier.duration}`}
@@ -62,7 +62,7 @@ const Pricing: React.FC<PricingProps> = ({ onOpenTier }) => {
               
               <button
                 onClick={() => onOpenTier(tier.name)}
-                className={`w-full py-5 px-8 font-black uppercase tracking-[0.2em] text-xs text-center transition-all ${
+                className={`w-full py-5 px-8 xl:px-4 font-black uppercase tracking-[0.2em] text-xs text-center transition-all ${
                   tier.highlighted 
                   ? 'bg-dark-bg text-white hover:bg-neon-cyan hover:text-dark-bg' 
                   : 'bg-transparent border border-white/20 text-white hover:border-neon-cyan hover:text-neon-cyan'
